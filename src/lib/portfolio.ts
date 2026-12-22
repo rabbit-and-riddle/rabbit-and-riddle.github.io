@@ -21,6 +21,7 @@ export type Project = {
   slug: string;
   number: string;
   title: string;
+  titlePt?: string;
   cover: CoverVariant;
   categories: ProjectCategory[];
   source: string;
@@ -37,25 +38,40 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "the-hollow-star",
+    slug: "the-last-station",
     number: "I",
-    title: "The Hollow Star",
+    title: "The Last Station",
+    titlePt: "A Última Estação",
     cover: "narrative",
     categories: ["narrative", "cultural"],
-    source: "English",
-    target: "Português brasileiro",
+    source: "EN-GB",
+    target: "PT-BR",
     kind: { en: "Narrative Localization", pt: "Localização Narrativa" },
-    summary: { en: "A mysterious fantasy scene exploring voice, omen and culturally resonant imagery.", pt: "Uma cena de fantasia misteriosa explorando voz, presságio e imagens culturalmente ressonantes." },
-    context: { en: "An original, self-written fantasy vignette: a lone cartographer finds a star hidden beneath the floor of an abandoned observatory. The scene relies on restrained wonder rather than exposition.", pt: "Uma vinheta de fantasia original e autoral: uma cartógrafa solitária encontra uma estrela escondida sob o piso de um observatório abandonado. A cena depende de encantamento contido, não de exposição." },
-    objectives: { en: "Preserve the narrator’s quiet cadence, distinguish the cartographer’s practical voice from the star’s archaic presence, and keep recurring celestial terminology coherent.", pt: "Preservar a cadência contida da narração, distinguir a voz prática da cartógrafa da presença arcaica da estrela e manter coerente a terminologia celeste recorrente." },
-    challenges: { en: "English allows compact ambiguity around “hollow” and “falling.” The Portuguese lines need to retain both the physical image and its emotional suggestion without explaining the mystery away.", pt: "O inglês permite ambiguidade compacta em “hollow” e “falling”. As falas em português precisam preservar a imagem física e sua sugestão emocional sem explicar o mistério." },
-    results: { en: "A compact scene study demonstrating voice differentiation, intentional adaptation of an idiom, variable preservation and documented alternatives.", pt: "Um estudo de cena compacto demonstrando diferenciação de voz, adaptação intencional de expressão idiomática, preservação de variáveis e alternativas documentadas." },
-    skills: { en: ["Character voice", "Narrative rhythm", "Idiom adaptation", "Variable handling"], pt: ["Voz de personagem", "Ritmo narrativo", "Adaptação de expressões", "Tratamento de variáveis"] },
-    samples: [
-      { id: "omen", speaker: "THE CARTOGRAPHER", label: { en: "An impossible direction", pt: "Uma direção impossível" }, original: "Every map says the sky is above us. Every map is wrong tonight.", translation: "Todos os mapas dizem que o céu está acima de nós. Esta noite, todos estão errados.", note: { en: "“This night” becomes the more natural “esta noite.” Repeating “todos” preserves the parallel structure and makes the reversal land cleanly.", pt: "“Esta noite” é mais natural que uma equivalência literal. A repetição de “todos” preserva o paralelismo e faz a inversão final soar limpa." }, emphasis: "Esta noite, todos estão errados.", variables: [], charLimit: 86 },
-      { id: "star", speaker: "THE HOLLOW STAR", label: { en: "The star speaks", pt: "A estrela fala" }, original: "Do not mourn the falling stars, {playerName}. We are only going home.", translation: "Não lamente as estrelas cadentes, {playerName}. Estamos apenas voltando para casa.", note: { en: "“Going home” becomes “voltando para casa,” which carries return and belonging. The variable remains untouched and wrapped for easy inspection.", pt: "“Going home” vira “voltando para casa”, que carrega retorno e pertencimento. A variável permanece intacta e destacada para inspeção." }, emphasis: "voltando para casa", variables: ["{playerName}"], charLimit: 92 },
-      { id: "idiom", speaker: "NARRATOR", label: { en: "A quiet revelation", pt: "Uma revelação silenciosa" }, original: "The truth had been under her nose all along—three floorboards down, to be exact.", translation: "A verdade estivera diante de seus olhos o tempo todo — três tábuas abaixo, para ser exata.", note: { en: "The idiom is adapted rather than translated literally; the precise, absurd measurement keeps the narrator’s dry humor.", pt: "A expressão é adaptada em vez de traduzida literalmente; a medida precisa e absurda mantém o humor seco da narradora." }, emphasis: "diante de seus olhos", variables: [], charLimit: 100 },
-    ],
+    summary: {
+      en: "A narrative mystery set in a rural English railway station in November 1986, following an employee during the final weeks before its closure.",
+      pt: "Uma aventura narrativa de mistério ambientada em uma estação ferroviária no interior da Inglaterra, em novembro de 1986, acompanhando uma funcionária durante as últimas semanas antes de seu fechamento.",
+    },
+    context: {
+      en: "A narrative mystery at a rural English railway station in November 1986. The CSV supplies scene context in Brazilian Portuguese only, so the workbench labels that field accordingly instead of presenting it as an English source context.",
+      pt: "Uma aventura narrativa de mistério ambientada em uma estação ferroviária no interior da Inglaterra, em novembro de 1986, acompanhando uma funcionária durante as últimas semanas antes de seu fechamento.",
+    },
+    objectives: {
+      en: "Use natural Brazilian Portuguese while preserving the British setting, names, currency and cultural references. Follow the style guide’s character-voice directions and keep variables, tags and placeholders intact if present.",
+      pt: "Usar português brasileiro natural preservando o cenário britânico, os nomes, a moeda e as referências culturais. Seguir as orientações de voz de personagem do guia de estilo e manter variáveis, tags e placeholders intactos quando presentes.",
+    },
+    challenges: {
+      en: "The style guide calls out British voices, period and railway terminology, date and time conventions, currency formatting, fidelity, orthography and readability. It explicitly says not to impose character limits without UI specifications.",
+      pt: "O guia de estilo destaca vozes britânicas, época e terminologia ferroviária, convenções de data e horário, formatação de moeda, fidelidade, ortografia e legibilidade. Ele orienta explicitamente a não impor limites de caracteres sem especificações de interface.",
+    },
+    results: {
+      en: "The supplied files contain 100 draft-review strings and 30 provisional glossary terms. The style guide says the CSV incorporates proposed revisions with minor fidelity and orthographic adjustments. Review and historical validation remain pending.",
+      pt: "Os arquivos fornecidos contêm 100 strings em rascunho para revisão e 30 termos provisórios no glossário. O guia de estilo informa que o CSV incorpora revisões propostas, com pequenos ajustes de fidelidade e ortografia. A revisão e a validação histórica continuam pendentes.",
+    },
+    skills: {
+      en: ["Narrative localization", "Character voice", "Cultural adaptation", "Terminology management"],
+      pt: ["Localização narrativa", "Voz de personagem", "Adaptação cultural", "Gestão terminológica"],
+    },
+    samples: [],
   },
   {
     slug: "clockwork-menus",
@@ -103,6 +119,10 @@ export const projects: Project[] = [
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
+}
+
+export function projectTitle(project: Project, lang: Language) {
+  return lang === "pt" ? project.titlePt ?? project.title : project.title;
 }
 
 export function filterProjects(category: string | undefined) {

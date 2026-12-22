@@ -1,0 +1,101 @@
+﻿string_id,chapter,scene,type,speaker,context,en_GB,pt_BR,notes,status
+TLS_C01_S01_001,1,Chegada à estação,dialogue,Margaret,Chegada à estação,"Sorry, love. Won't be a minute.","Desculpa, querida. Já te atendo.",,draft_review
+TLS_C01_S01_002,1,Chegada à estação,dialogue,Margaret,Chegada à estação,"No, Thursday. I said Thursday. I'm working Wednesday.","Não, quinta. Eu falei quinta. Quarta eu trabalho.",,draft_review
+TLS_C01_S01_003,1,Chegada à estação,dialogue,Margaret,Chegada à estação,Sorry. What can I do for you?,Desculpa. Em que posso ajudar?,,draft_review
+TLS_C01_S01_004,1,Chegada à estação,dialogue,Evelyn,Chegada à estação,I'm looking for Mr Bell. I'm supposed to start this evening.,Estou procurando o senhor Bell. Começo a trabalhar aqui hoje à noite.,,draft_review
+TLS_C01_S01_005,1,Chegada à estação,dialogue,Margaret,Chegada à estação,Oh. You're here already?,"Ah, já chegou?",,draft_review
+TLS_C01_S01_006,1,Chegada à estação,dialogue,Evelyn,Chegada à estação,Was I meant to come later?,Era pra eu chegar mais tarde?,,draft_review
+TLS_C01_S01_007,1,Chegada à estação,dialogue,Margaret,Chegada à estação,"No, no. We were expecting you last week.","Não, não. A gente estava esperando você na semana passada.",,draft_review
+TLS_C01_S01_008,1,Chegada à estação,dialogue,Margaret,Chegada à estação,He's out the back somewhere. Leave your bag here if you like.,"Ele deve estar lá nos fundos. Pode deixar sua bolsa aqui, se quiser.",,draft_review
+TLS_C01_S01_009,1,Chegada à estação,exploration,,Quadro de avisos,Someone has taken down the summer timetable. The drawing pins are still there.,Alguém retirou a tabela de horários do verão. As tachinhas ainda estão no lugar.,,draft_review
+TLS_C01_S01_010,1,Chegada à estação,exploration,,Máquina de bebidas,A handwritten note says it only takes ten-pence coins.,Um aviso escrito à mão informa que a máquina só aceita moedas de dez pence.,,draft_review
+TLS_C01_S01_011,1,Chegada à estação,exploration,,Banco,The seat nearest the radiator is occupied by a folded newspaper.,Há um jornal dobrado no assento mais próximo do aquecedor.,,draft_review
+TLS_C01_S01_012,1,Chegada à estação,exploration,,Aviso de encerramento,Passenger services will cease at this station from 1 December 1986.,"A partir de 1º de dezembro de 1986, esta estação deixará de atender passageiros.",,draft_review
+TLS_C01_S01_013,1,Chegada à estação,exploration,,Bilheteria,Margaret is trying to get through to someone on the telephone again.,Margaret está tentando falar com alguém pelo telefone outra vez.,,draft_review
+TLS_C01_S02_001,1,Arthur,dialogue,Evelyn,Arthur,Mr Bell?,Senhor Bell?,,draft_review
+TLS_C01_S02_002,1,Arthur,dialogue,Arthur,Arthur,Yes?,Sim?,,draft_review
+TLS_C01_S02_003,1,Arthur,dialogue,Evelyn,Arthur,Evelyn Ward. From Bristol.,Evelyn Ward. Vim de Bristol.,,draft_review
+TLS_C01_S02_004,1,Arthur,dialogue,Arthur,Arthur,Right. They didn't tell me you were coming today.,"Ah, certo. Não me avisaram que você vinha hoje.",,draft_review
+TLS_C01_S02_005,1,Arthur,dialogue,Evelyn,Arthur,I've got the letter here.,Estou com a carta aqui.,,draft_review
+TLS_C01_S02_006,1,Arthur,dialogue,Arthur,Arthur,"No, that's all right. I believe you.","Não, não precisa. Acredito em você.",,draft_review
+TLS_C01_S02_007,1,Arthur,dialogue,Arthur,Arthur,Did Margaret show you where everything is?,A Margaret já te mostrou onde ficam as coisas?,,draft_review
+TLS_C01_S02_008,1,Arthur,dialogue,Evelyn,Arthur,I've only just arrived.,Acabei de chegar.,,draft_review
+TLS_C01_S02_009,1,Arthur,dialogue,Arthur,Arthur,"Right. Come inside, then.","Certo. Entre, então.",,draft_review
+TLS_C01_S02_010,1,Arthur,dialogue,Arthur,Arthur,How long have you been with the railway?,Há quanto tempo você trabalha na ferrovia?,,draft_review
+TLS_C01_S02_011,1,Arthur,dialogue,Evelyn,Arthur,Eight years. Mostly at Temple Meads.,Oito anos. Quase todo esse tempo em Temple Meads.,,draft_review
+TLS_C01_S02_012,1,Arthur,dialogue,Arthur,Arthur,Booking office?,Na bilheteria?,,draft_review
+TLS_C01_S02_013,1,Arthur,dialogue,Evelyn,Arthur,At first. I've been doing relief work since June.,"No começo. Desde junho, estou fazendo substituições.",,draft_review
+TLS_C01_S02_014,1,Arthur,dialogue,Arthur,Arthur,Did they say where you're going after this?,Disseram pra onde vão te mandar depois daqui?,,draft_review
+TLS_C01_S02_015,1,Arthur,dialogue,Evelyn,Arthur,Not yet.,Ainda não.,,draft_review
+TLS_C01_S02_016,1,Arthur,dialogue,Arthur,Arthur,"There's a spare locker in the corridor. Number four, I think. You'll want to bring something to eat tomorrow. The shop across the road shuts at six.","Tem um armário livre no corredor. O número quatro, acho. É melhor trazer alguma coisa pra comer amanhã. A loja do outro lado da rua fecha às seis.",,draft_review
+TLS_C01_S02_017,1,Arthur,dialogue,Evelyn,Arthur,Is there somewhere I can make tea?,Tem algum lugar onde eu possa fazer chá?,,draft_review
+TLS_C01_S02_018,1,Arthur,dialogue,Arthur,Arthur,"In here. Milk's in the fridge, if Margaret hasn't taken it home.","Aqui mesmo. Tem leite na geladeira, se a Margaret não tiver levado pra casa.",,draft_review
+TLS_C01_S02_019,1,Arthur,dialogue,Arthur,Arthur,"I'll stay until the Ashcombe train's gone. You can do the rest on your own, can't you?","Vou ficar até o trem para Ashcombe partir. Depois você consegue se virar sozinha, não consegue?",,draft_review
+TLS_C01_S02_020,1,Arthur,dialogue,Evelyn,Arthur,Should be fine.,Acho que sim.,,draft_review
+TLS_C01_S02_021,1,Arthur,dialogue,Arthur,Arthur,Good. I've got an appointment in the morning.,Ótimo. Tenho um compromisso amanhã de manhã.,,draft_review
+TLS_C01_S02_022,1,Arthur,exploration,,Calendário,Several days in November have been crossed out. The 27th is circled in blue.,Vários dias de novembro estão riscados. O dia 27 está circulado em azul.,,draft_review
+TLS_C01_S02_023,1,Arthur,exploration,,Marmita,Half a cheese sandwich wrapped in greaseproof paper.,Meio sanduíche de queijo embrulhado em papel-manteiga.,,draft_review
+TLS_C01_S02_024,1,Arthur,exploration,,Armário de documentos,Most of the drawers are labelled by year. The bottom one won't open.,A maioria das gavetas está identificada por ano. A de baixo não abre.,,draft_review
+TLS_C01_S02_025,1,Arthur,exploration,,Telefone,A list of internal numbers has been taped to the desk beside it.,"Uma lista de ramais está presa à mesa com fita adesiva, ao lado do telefone.",,draft_review
+TLS_C01_S02_026,1,Arthur,exploration,,Fotografia,Six railway employees standing outside the station. Arthur is considerably younger in the photograph.,Seis funcionários da ferrovia em frente à estação. Arthur está bem mais jovem na fotografia.,,draft_review
+TLS_C01_S03_001,1,Antes do primeiro trem,dialogue,Margaret,Antes do primeiro trem,"Arthur, have you got a minute?","Arthur, tem um minutinho?",,draft_review
+TLS_C01_S03_002,1,Antes do primeiro trem,dialogue,Arthur,Antes do primeiro trem,What's happened?,O que aconteceu?,,draft_review
+TLS_C01_S03_003,1,Antes do primeiro trem,dialogue,Margaret,Antes do primeiro trem,Nothing. I need to know about next Saturday.,Nada. Preciso saber como vai ficar o próximo sábado.,,draft_review
+TLS_C01_S03_004,1,Antes do primeiro trem,dialogue,Arthur,Antes do primeiro trem,I haven't done next week's rota yet.,Ainda não fiz a escala da semana que vem.,,draft_review
+TLS_C01_S03_005,1,Antes do primeiro trem,dialogue,Margaret,Antes do primeiro trem,I know. That's why I'm asking now.,Eu sei. Por isso estou perguntando agora.,,draft_review
+TLS_C01_S03_006,1,Antes do primeiro trem,dialogue,Margaret,Antes do primeiro trem,It's my grandson's birthday. I told Susan I'd be there this year.,É aniversário do meu neto. Prometi pra Susan que este ano eu ia.,,draft_review
+TLS_C01_S03_007,1,Antes do primeiro trem,dialogue,Arthur,Antes do primeiro trem,Leave it with me.,Deixa comigo.,,draft_review
+TLS_C01_S03_008,1,Antes do primeiro trem,dialogue,Margaret,Antes do primeiro trem,I did. Last Monday.,Deixei. Na segunda passada.,,draft_review
+TLS_C01_S03_009,1,Antes do primeiro trem,dialogue,Margaret,Antes do primeiro trem,"Have you worked here before, love?","Já trabalhou aqui antes, querida?",,draft_review
+TLS_C01_S03_010,1,Antes do primeiro trem,dialogue,Evelyn,Antes do primeiro trem,No. First time.,Não. É a primeira vez.,,draft_review
+TLS_C01_S03_011,1,Antes do primeiro trem,dialogue,Margaret,Antes do primeiro trem,I'll show you the ticket machine before I go. It sticks sometimes.,Vou te mostrar a máquina de bilhetes antes de ir embora. Às vezes ela emperra.,,draft_review
+TLS_C01_S03_012,1,Antes do primeiro trem,dialogue,Arthur,Antes do primeiro trem,"She's worked at Temple Meads, Margaret.","Ela já trabalhou em Temple Meads, Margaret.",,draft_review
+TLS_C01_S03_013,1,Antes do primeiro trem,dialogue,Margaret,Antes do primeiro trem,"Well, they haven't got this bloody thing at Temple Meads, have they?",Mas lá em Temple Meads não tem essa porcaria de máquina.,,draft_review
+TLS_C01_S03_014,1,Antes do primeiro trem,dialogue,Margaret,Antes do primeiro trem,"There. If you pull it from the other end, you'll tear the whole roll.","Aqui. Se puxar pela outra ponta, vai rasgar a bobina inteira.",,draft_review
+TLS_C01_S03_015,1,Antes do primeiro trem,dialogue,Evelyn,Antes do primeiro trem,Does it happen often?,Acontece com frequência?,,draft_review
+TLS_C01_S03_016,1,Antes do primeiro trem,dialogue,Margaret,Antes do primeiro trem,Usually when there's a queue.,Geralmente quando tem fila.,,draft_review
+TLS_C01_S03_017,1,Antes do primeiro trem,exploration,,Escala,Margaret Ellis has been pencilled in for Saturday. Someone has put a question mark beside her name.,Margaret Ellis está escalada provisoriamente para sábado. Alguém colocou um ponto de interrogação ao lado do nome dela.,,draft_review
+TLS_C01_S03_018,1,Antes do primeiro trem,exploration,,Bolsa,A shopping list is sticking out of the side pocket.,Uma lista de compras está parcialmente para fora do bolso lateral.,,draft_review
+TLS_C01_S03_019,1,Antes do primeiro trem,exploration,,Gaveta,"Spare ticket rolls, rubber bands and a packet of headache tablets.","Bobinas de bilhetes, elásticos e uma embalagem de comprimidos para dor de cabeça.",,draft_review
+TLS_C01_S03_020,1,Antes do primeiro trem,exploration,,Bilhete,An unused child return to Bristol. VOID has been stamped across it.,"Um bilhete infantil de ida e volta para Bristol, sem uso. Há um carimbo de CANCELADO sobre ele.",,draft_review
+TLS_C01_S04_001,1,O trem para Ashcombe,dialogue,Margaret,O trem para Ashcombe,"Count that again for me, would you?","Conta de novo pra mim, por favor?",,draft_review
+TLS_C01_S04_002,1,O trem para Ashcombe,dialogue,Evelyn,O trem para Ashcombe,Twenty pence short.,Faltam vinte pence.,,draft_review
+TLS_C01_S04_003,1,O trem para Ashcombe,dialogue,Margaret,O trem para Ashcombe,I thought so. There was a chap in earlier with a five-pound note. I must have given him too much back.,Imaginei. Um sujeito apareceu mais cedo com uma nota de cinco libras. Devo ter dado troco a mais.,,draft_review
+TLS_C01_S04_004,1,O trem para Ashcombe,dialogue,Margaret,O trem para Ashcombe,Don't put any of your own money in. They need to know when it's wrong.,Não tire dinheiro do próprio bolso. Eles precisam saber quando o caixa não bate.,,draft_review
+TLS_C01_S04_005,1,O trem para Ashcombe,dialogue,Passageiro,O trem para Ashcombe,She got the letter on Friday. I don't know what she's going to do.,Ela recebeu a carta na sexta. Não sei o que ela vai fazer.,,draft_review
+TLS_C01_S04_006,1,O trem para Ashcombe,dialogue,Arthur,O trem para Ashcombe,Has she spoken to the council?,Ela já falou com a prefeitura?,,draft_review
+TLS_C01_S04_007,1,O trem para Ashcombe,dialogue,Passageiro,O trem para Ashcombe,She's been down there twice.,Já foi lá duas vezes.,,draft_review
+TLS_C01_S05_001,1,A saída de Arthur,dialogue,Arthur,A saída de Arthur,Have you got the number for control?,Você tem o número da central?,,draft_review
+TLS_C01_S05_002,1,A saída de Arthur,dialogue,Evelyn,A saída de Arthur,It's by the telephone.,Está ao lado do telefone.,,draft_review
+TLS_C01_S05_003,1,A saída de Arthur,dialogue,Arthur,A saída de Arthur,"Good. I'm on the second page of that little book if you need me. Home number, not the one at the top.","Ótimo. Se precisar de mim, meu número está na segunda página daquela caderneta. O de casa, não o que está lá em cima.",,draft_review
+TLS_C01_S05_004,1,A saída de Arthur,dialogue,Arthur,A saída de Arthur,You got here by car?,Você veio de carro?,,draft_review
+TLS_C01_S05_005,1,A saída de Arthur,dialogue,Evelyn,A saída de Arthur,Yes.,Sim.,,draft_review
+TLS_C01_S05_006,1,A saída de Arthur,dialogue,Arthur,A saída de Arthur,Park round the back tomorrow. The council's doing something to the pavement out front.,"Amanhã, estaciona lá nos fundos. A prefeitura vai mexer na calçada aqui da frente.",,draft_review
+TLS_C01_S05_007,1,A saída de Arthur,dialogue,Evelyn,A saída de Arthur,All right. See you tomorrow.,Certo. Até amanhã.,,draft_review
+TLS_C01_S05_008,1,A saída de Arthur,dialogue,Arthur,A saída de Arthur,Night.,Boa noite.,,draft_review
+TLS_C01_S06_001,1,Depois das dez,dialogue,Evelyn,Depois das dez,Are you waiting for someone?,Está esperando alguém?,,draft_review
+TLS_C01_S06_002,1,Depois das dez,dialogue,Mulher,Depois das dez,"No. Sorry, am I keeping you?","Não. Desculpa, estou te atrasando?",,draft_review
+TLS_C01_S06_003,1,Depois das dez,dialogue,Evelyn,Depois das dez,It's all right.,Não tem problema.,,draft_review
+TLS_C01_S06_004,1,Depois das dez,dialogue,Mulher,Depois das dez,She's gone back to university. I won't see her till Christmas now.,Ela voltou pra universidade. Agora só vou ver minha filha no Natal.,,draft_review
+TLS_C01_S06_005,1,Depois das dez,dialogue,Mulher,Depois das dez,Is it true you're closing?,É verdade que vão fechar a estação?,,draft_review
+TLS_C01_S06_006,1,Depois das dez,dialogue,Evelyn,Depois das dez,"At the end of the month, yes.","Sim, no fim do mês.",,draft_review
+TLS_C01_S06_007,1,Depois das dez,dialogue,Mulher,Depois das dez,That's going to be a nuisance. I don't fancy driving all the way to Ashcombe every Sunday.,Vai ser complicado. Não queria ter que dirigir até Ashcombe todo domingo.,,draft_review
+TLS_C01_S06_008,1,Depois das dez,dialogue,Mulher,Depois das dez,Goodnight.,Boa noite.,,draft_review
+TLS_C01_S06_009,1,Depois das dez,dialogue,Evelyn,Depois das dez,Goodnight.,Boa noite.,,draft_review
+TLS_C01_S06_010,1,Depois das dez,exploration,,Revista,A November issue of Woman's Own. The crossword has been started in blue ink.,Uma edição de novembro da revista Woman's Own. As palavras cruzadas estão parcialmente preenchidas com caneta azul.,,draft_review
+TLS_C01_S06_011,1,Depois das dez,exploration,,Guarda-chuva,One of the spokes is broken. There is no name on the handle.,Uma das varetas está quebrada. Não há nome no cabo.,,draft_review
+TLS_C01_S06_012,1,Depois das dez,exploration,,Livro de achados e perdidos,"The last entry concerns a brown leather glove, collected on Friday.","O último registro é de uma luva de couro marrom, retirada na sexta-feira.",,draft_review
+TLS_C01_S06_013,1,Depois das dez,exploration,,Rádio,The presenter is reading the football results.,O locutor está anunciando os resultados dos jogos de futebol.,,draft_review
+TLS_C01_S06_014,1,Depois das dez,exploration,,Formulário de caixa,"The totals agree, apart from the twenty pence Margaret recorded earlier.","Os valores conferem, exceto pelos vinte pence que Margaret registrou mais cedo.",,draft_review
+TLS_C01_S07_001,1,23h47,dialogue,Central,23h47,Western control.,Central Oeste.,Terminologia operacional a validar,draft_review
+TLS_C01_S07_002,1,23h47,dialogue,Evelyn,23h47,Hello. Ward speaking. I've got a train coming in. Do you know anything about it?,Alô. Aqui é Ward. Tem um trem chegando à estação. Vocês sabem de alguma coisa?,Terminologia operacional a validar,draft_review
+TLS_C01_S07_003,1,23h47,dialogue,Central,23h47,Where are you calling from?,De qual estação está ligando?,Terminologia operacional a validar,draft_review
+TLS_C01_S07_004,1,23h47,dialogue,Central,23h47,Just a second.,Só um instante.,Terminologia operacional a validar,draft_review
+TLS_C01_S07_005,1,23h47,dialogue,Central,23h47,There shouldn't be anything down your way. Not for another hour or so.,"Não tem nada previsto pra esse trecho. Só daqui a uma hora, mais ou menos.",Terminologia operacional a validar,draft_review
+TLS_C01_S07_006,1,23h47,dialogue,Evelyn,23h47,Could it be running early?,Será que está adiantado?,Terminologia operacional a validar,draft_review
+TLS_C01_S07_007,1,23h47,dialogue,Central,23h47,It's a freight. It wouldn't be stopping with you.,É um trem de carga. Não faria parada aí.,Terminologia operacional a validar,draft_review
+TLS_C01_S07_008,1,23h47,dialogue,Evelyn,23h47,"Well, this one's got carriages.",Mas esse aqui tem carros de passageiros.,Terminologia operacional a validar,draft_review
+TLS_C01_S07_009,1,23h47,dialogue,Central,23h47,Can you see a number on it?,Consegue ver algum número de identificação?,Terminologia operacional a validar,draft_review
+TLS_C01_S07_010,1,23h47,dialogue,Evelyn,23h47,Not from here.,"Daqui, não.",Terminologia operacional a validar,draft_review
+TLS_C01_S07_011,1,23h47,dialogue,Central,23h47,"Right. I'll make a couple of calls. Stay by the phone, will you?","Certo. Vou fazer umas ligações. Fique perto do telefone, por favor.",Terminologia operacional a validar,draft_review
+TLS_C01_S07_012,1,23h47,dialogue,Evelyn,23h47,All right.,Certo.,Terminologia operacional a validar,draft_review

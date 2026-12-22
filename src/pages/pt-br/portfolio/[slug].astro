@@ -1,6 +1,7 @@
 ---
 import CaseStudyPage from '@/components/pages/CaseStudyPage.astro';
+import LastStationPage from '@/components/pages/LastStationPage.astro';
 import { projects } from '@/lib/portfolio';
 export function getStaticPaths() { return projects.map(project => ({ params: { slug: project.slug }, props: { project } })); }
 ---
-<CaseStudyPage lang="pt" project={Astro.props.project} />
+{Astro.props.project.slug === 'the-last-station' ? <LastStationPage lang="pt" /> : <CaseStudyPage lang="pt" project={Astro.props.project} />}
