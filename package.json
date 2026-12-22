@@ -7,7 +7,10 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check && npm run check:last-station",
+    "sync:last-station": "node scripts/sync-last-station-exports.mjs",
+    "check:last-station": "node scripts/sync-last-station-exports.mjs --check",
+    "test:last-station": "node scripts/validate-last-station.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",

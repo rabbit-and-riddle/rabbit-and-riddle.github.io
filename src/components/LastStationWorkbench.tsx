@@ -4,9 +4,11 @@ import type { Language } from "@/lib/i18n-data";
 
 type Labels = {
   samples: string;
-  source: string; target: string; chapter: string; scene: string; speaker: string; type: string;
+  source: string; target: string; chapter: string; scene: string; sequence: string; allSequences: string;
+  speaker: string; type: string; interlocutor: string; intent: string; inspectedObject: string;
   dialogue: string; exploration: string; search: string; allSpeakers: string; allTypes: string;
   unspecified: string; speakerControl: string; stringContext: string; notes: string; noNotes: string; original: string;
+  firstTranslation: string; revisedTranslation: string; rationale: string; revisionNotice: string;
   translation: string; compare: string; focus: string; showEnglish: string; showPortuguese: string;
   characters: string; expansion: string; reduction: string; equalLength: string;
   resultCount: string; entry: string; page: string; previous: string; next: string; noResults: string;
@@ -61,6 +63,7 @@ export function LastStationWorkbench({ lang, labels, glossary }: { lang: Languag
   const [query, setQuery] = useState("");
   const [speaker, setSpeaker] = useState("all");
   const [kind, setKind] = useState("all");
+  const [sequence, setSequence] = useState("all");
   const [page, setPage] = useState(1);
   const [activeId, setActiveId] = useState(localizationStrings[0]?.string_id ?? "");
   const [mode, setMode] = useState<"compare" | "focus">("compare");
@@ -70,15 +73,17 @@ export function LastStationWorkbench({ lang, labels, glossary }: { lang: Languag
 
   const speakers = useMemo(() => [...new Set(localizationStrings.map((entry) => entry.speaker || ""))].sort((a, b) => speakerName(a, lang, labels).localeCompare(speakerName(b, lang, labels), lang === "pt" ? "pt-BR" : "en-GB")), [lang, labels]);
   const types = useMemo(() => [...new Set(localizationStrings.map((entry) => entry.type))].sort(), []);
+  const sequences = useMemo(() => [...new Map(localizationStrings.map((entry) => [entry.sequence_id, { id: entry.sequence_id, en: entry.scene_en_GB, pt: entry.scene_pt_BR }])).values()], []);
   const filtered = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase(lang === "pt" ? "pt-BR" : "en-GB");
     return localizationStrings.filter((entry) => {
       const matchesSpeaker = speaker === "all" || (speaker === "__unspecified" ? !entry.speaker : entry.speaker === speaker);
       const matchesType = kind === "all" || entry.type === kind;
-      const searchable = [entry.string_id, entry.scene, entry.context, entry.speaker, entry.en_GB, entry.pt_BR, entry.notes].join(" ").toLocaleLowerCase(lang === "pt" ? "pt-BR" : "en-GB");
-      return matchesSpeaker && matchesType && (!normalized || searchable.includes(normalized));
+      const matchesSequence = sequence === "all" || entry.sequence_id === sequence;
+      const searchable = [entry.string_id, entry.scene_en_GB, entry.scene_pt_BR, entry.context_en_GB, entry.context_pt_BR, entry.interlocutor_en_GB, entry.interlocutor_pt_BR, entry.intent_en_GB, entry.intent_pt_BR, entry.speaker, entry.en_GB, entry.pt_BR, entry.notes_en_GB, entry.notes_pt_BR].join(" ").toLocaleLowerCase(lang === "pt" ? "pt-BR" : "en-GB");
+      return matchesSpeaker && matchesType && matchesSequence && (!normalized || searchable.includes(normalized));
     });
-  }, [kind, lang, query, speaker]);
+  }, [kind, lang, query, sequence, speaker]);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const visiblePage = Math.min(page, pageCount);
@@ -103,6 +108,7 @@ export function LastStationWorkbench({ lang, labels, glossary }: { lang: Languag
     <section className="last-station-browser" aria-label={labels.samples}>
       <div className="last-station-controls">
         <label className="last-station-search"><span>{labels.search}</span><input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(1); }} placeholder={labels.search} /></label>
+        <label><span>{labels.sequence}</span><select value={sequence} onChange={(event) => setFilter(setSequence, event.target.value)}><option value="all">{labels.allSequences}</option>{sequences.map((item) => <option key={item.id} value={item.id}>{lang === "pt" ? item.pt : item.en}</option>)}</select></label>
         <label><span>{labels.speaker}</span><select value={speaker} onChange={(event) => setFilter(setSpeaker, event.target.value)}><option value="all">{labels.allSpeakers}</option><option value="__unspecified">{labels.unspecified}</option>{speakers.filter(Boolean).map((value) => <option key={value} value={value}>{speakerName(value, lang, labels)}</option>)}</select></label>
         <label><span>{labels.type}</span><select value={kind} onChange={(event) => setFilter(setKind, event.target.value)}><option value="all">{labels.allTypes}</option>{types.map((value) => <option key={value} value={value}>{typeName(value, labels)}</option>)}</select></label>
       </div>
@@ -115,7 +121,7 @@ export function LastStationWorkbench({ lang, labels, glossary }: { lang: Languag
           return <button type="button" className={`last-station-entry ${selected ? "active" : ""}`} aria-pressed={selected} key={entry.string_id} onClick={() => setActiveId(entry.string_id)}>
             <span className="last-station-entry-index">{String(originalIndex + 1).padStart(3, "0")}</span>
             <span className="last-station-entry-heading"><strong>{entry.string_id}</strong><small>{speakerName(entry.speaker, lang, labels)} · {typeName(entry.type, labels)}</small></span>
-            <span className="last-station-entry-scene" lang="pt-BR">{entry.scene}</span>
+            <span className="last-station-entry-scene" lang={lang === "pt" ? "pt-BR" : "en-GB"}>{lang === "pt" ? entry.scene_pt_BR : entry.scene_en_GB}</span>
           </button>;
         })}
       </div> : <p className="last-station-empty">{labels.noResults}</p>}
@@ -129,11 +135,16 @@ export function LastStationWorkbench({ lang, labels, glossary }: { lang: Languag
 
     {active ? <article className="last-station-active" aria-live="polite">
       <header className="last-station-active-head">
-        <div><p className="eyebrow">{labels.chapter} {active.chapter} · {labels.scene} <span lang="pt-BR">{active.scene}</span></p><h3>{active.string_id}</h3></div>
+        <div><p className="eyebrow">{labels.chapter} {active.chapter} · {labels.scene} <span lang={lang === "pt" ? "pt-BR" : "en-GB"}>{lang === "pt" ? active.scene_pt_BR : active.scene_en_GB}</span></p><h3>{active.string_id}</h3></div>
         <div className="last-station-badges"><span>{speakerName(active.speaker, lang, labels)}</span><span>{typeName(active.type, labels)}</span><span>{statusName(active.status, labels)}</span></div>
       </header>
 
-      <p className="last-station-context"><strong>{labels.stringContext}</strong><span lang="pt-BR">{active.context}</span></p>
+      <section className="last-station-context">
+        <p><strong>{labels.stringContext}</strong><span lang={lang === "pt" ? "pt-BR" : "en-GB"}>{lang === "pt" ? active.context_pt_BR : active.context_en_GB}</span></p>
+        <p><strong>{labels.interlocutor}</strong><span lang={lang === "pt" ? "pt-BR" : "en-GB"}>{lang === "pt" ? active.interlocutor_pt_BR : active.interlocutor_en_GB}</span></p>
+        <p><strong>{labels.intent}</strong><span lang={lang === "pt" ? "pt-BR" : "en-GB"}>{lang === "pt" ? active.intent_pt_BR : active.intent_en_GB}</span></p>
+        {!!active.object_en_GB && <p><strong>{labels.inspectedObject}</strong><span lang={lang === "pt" ? "pt-BR" : "en-GB"}>{lang === "pt" ? active.object_pt_BR : active.object_en_GB}</span></p>}
+      </section>
       <div className="last-station-view-controls" role="group" aria-label={labels.samples}>
         <div>
           <button type="button" className={mode === "compare" ? "active" : ""} aria-pressed={mode === "compare"} onClick={() => setMode("compare")}>{labels.compare}</button>
@@ -150,7 +161,7 @@ export function LastStationWorkbench({ lang, labels, glossary }: { lang: Languag
         {(mode === "compare" || focus === "pt") && <section className="last-station-language-panel translated" lang="pt-BR"><h4>{labels.translation}</h4><blockquote><EntryText value={active.pt_BR} /></blockquote><p>{codePointLength(active.pt_BR)} {labels.characters}</p></section>}
       </div>
       <CharacterDifference entry={active} labels={labels} />
-      {active.notes.trim() ? <section className="last-station-localization-note"><h4>{labels.notes}</h4><p lang="pt-BR">{active.notes}</p></section> : <p className="last-station-no-note">{labels.noNotes}</p>}
+      {(lang === "pt" ? active.notes_pt_BR : active.notes_en_GB).trim() ? <section className="last-station-localization-note"><h4>{labels.notes}</h4><p lang={lang === "pt" ? "pt-BR" : "en-GB"}>{lang === "pt" ? active.notes_pt_BR : active.notes_en_GB}</p></section> : <p className="last-station-no-note">{labels.noNotes}</p>}
 
       <section className="station-interface" aria-label={labels.demoLabel}>
         <div className="station-interface-heading"><span>{labels.demoLabel}</span><span>EN-GB ↔ PT-BR</span></div>

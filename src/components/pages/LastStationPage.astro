@@ -3,15 +3,17 @@ import { resolve } from 'node:path';
 import { statSync } from 'node:fs';
 import Site from '@/layouts/Site.astro';
 import { copy, type Language } from '@/lib/i18n-data';
-import { lastStationMetrics, glossaryTerms } from '@/lib/last-station-data';
+import { lastStationMetrics, glossaryTerms, reviewHistory } from '@/lib/last-station-data';
 import { LastStationWorkbench } from '@/components/LastStationWorkbench';
 import { ProjectCover } from '@/components/Ornaments';
-import { projectTitle, getProject } from '@/lib/portfolio';
+import { projectTitle, getProject, projects } from '@/lib/portfolio';
 
 const { lang = 'en' } = Astro.props as { lang?: Language };
 const text = copy[lang];
 const labels = text.lastStation;
 const project = getProject('the-last-station')!;
+const projectIndex = projects.findIndex((item) => item.slug === project.slug);
+const nextProject = projects[(projectIndex + 1) % projects.length];
 const name = projectTitle(project, lang);
 const current = lang === 'pt' ? '/pt-br/portfolio/the-last-station/' : '/portfolio/the-last-station/';
 const baseUrl = import.meta.env.BASE_URL;
@@ -28,17 +30,17 @@ const files = fileDefinitions.map((item) => ({
   title: labels.downloads[item.key],
 }));
 const voiceProfiles = [
-  { key: 'Margaret', value: 'Margaret', note: labels.voiceMargaret, count: lastStationMetrics.bySpeaker['Margaret'] ?? 0 },
-  { key: 'Evelyn', value: 'Evelyn', note: labels.voiceEvelyn, count: lastStationMetrics.bySpeaker['Evelyn'] ?? 0 },
-  { key: 'Arthur', value: 'Arthur', note: labels.voiceArthur, count: lastStationMetrics.bySpeaker['Arthur'] ?? 0 },
-  { key: labels.speakerControl, value: 'Central', note: labels.voiceControl, count: lastStationMetrics.bySpeaker['Central'] ?? 0 },
-  { key: lang === 'pt' ? 'Passageiro' : 'Passenger', value: 'Passageiro', note: labels.voicePassengers, count: lastStationMetrics.bySpeaker['Passageiro'] ?? 0 },
-  { key: lang === 'pt' ? 'Mulher' : 'Woman', value: 'Mulher', note: labels.voiceNoRule, count: lastStationMetrics.bySpeaker['Mulher'] ?? 0 },
-  { key: lang === 'pt' ? 'Interlocutor não informado' : 'Unspecified speaker', value: '', note: labels.voiceUnspecified, count: lastStationMetrics.bySpeaker['unspecified'] ?? 0 },
+  { key: 'Margaret', value: 'Margaret', note: labels.voiceMargaret, count: lastStationMetrics.byDialogueSpeaker['Margaret'] ?? 0 },
+  { key: 'Evelyn', value: 'Evelyn', note: labels.voiceEvelyn, count: lastStationMetrics.byDialogueSpeaker['Evelyn'] ?? 0 },
+  { key: 'Arthur', value: 'Arthur', note: labels.voiceArthur, count: lastStationMetrics.byDialogueSpeaker['Arthur'] ?? 0 },
+  { key: labels.speakerControl, value: 'Central', note: labels.voiceControl, count: lastStationMetrics.byDialogueSpeaker['Central'] ?? 0 },
+  { key: lang === 'pt' ? 'Passageiro' : 'Passenger', value: 'Passageiro', note: labels.voicePassengers, count: lastStationMetrics.byDialogueSpeaker['Passageiro'] ?? 0 },
+  { key: lang === 'pt' ? 'Mulher' : 'Woman', value: 'Mulher', note: labels.voiceNoRule, count: lastStationMetrics.byDialogueSpeaker['Mulher'] ?? 0 },
 ];
 const formatBytes = (value: number) => new Intl.NumberFormat(lang === 'pt' ? 'pt-BR' : 'en-GB').format(value);
 const percentage = `${lastStationMetrics.expansionPercent > 0 ? '+' : ''}${new Intl.NumberFormat(lang === 'pt' ? 'pt-BR' : 'en-GB', { maximumFractionDigits: 1 }).format(lastStationMetrics.expansionPercent)}%`;
 const metaTitle = `${name} — Rabbit & Riddle`;
+const nextProjectHref = lang === 'pt' ? `/pt-br/portfolio/${nextProject.slug}/` : `/portfolio/${nextProject.slug}/`;
 ---
 <Site title={metaTitle} description={project.summary[lang]} current={current} lang={lang}>
   <section class="page-hero page-hero-portfolio last-station-hero">
@@ -73,7 +75,7 @@ const metaTitle = `${name} — Rabbit & Riddle`;
   <section class="paper-section last-station-section last-station-challenges" id="localization-challenges">
     <div class="last-station-section-heading"><p class="eyebrow">02 · {labels.challenges}</p><h2>{labels.challenges}</h2></div>
     <div class="last-station-copy-column"><p>{labels.challengesBody}</p><ul>
-      <li>{lang === 'pt' ? 'A planilha contém 81 falas e 19 descrições de exploração.' : 'The CSV contains 81 dialogue entries and 19 exploration descriptions.'}</li>
+      <li>{lang === 'pt' ? `${lastStationMetrics.dialogueEntries} falas e ${lastStationMetrics.explorationEntries} descrições de exploração compõem o capítulo demonstrativo.` : `${lastStationMetrics.dialogueEntries} dialogue entries and ${lastStationMetrics.explorationEntries} exploration descriptions make up the demonstration chapter.`}</li>
       <li>{lang === 'pt' ? `O texto de origem soma ${formatBytes(lastStationMetrics.sourceCharacters)} caracteres; o texto em PT-BR soma ${formatBytes(lastStationMetrics.targetCharacters)}. A diferença agregada observada é ${percentage}.` : `Source text totals ${formatBytes(lastStationMetrics.sourceCharacters)} characters; PT-BR text totals ${formatBytes(lastStationMetrics.targetCharacters)}. The observed aggregate difference is ${percentage}.`}</li>
       <li>{lang === 'pt' ? `Por string, ${lastStationMetrics.expansion} traduções são mais longas, ${lastStationMetrics.reduction} mais curtas e ${lastStationMetrics.equal} têm a mesma contagem de caracteres.` : `Per string, ${lastStationMetrics.expansion} translations are longer, ${lastStationMetrics.reduction} are shorter and ${lastStationMetrics.equal} have the same character count.`}</li>
       <li>{lang === 'pt' ? 'O guia não fornece limites de interface. Por isso o comparador mostra contagens e diferenças observadas, sem limites inventados.' : 'The guide supplies no UI character limits. The comparison therefore shows observed counts and differences without invented limits.'}</li>
@@ -82,7 +84,7 @@ const metaTitle = `${name} — Rabbit & Riddle`;
 
   <section class="paper-section last-station-section last-station-voices" id="character-voices">
     <div class="last-station-section-heading"><p class="eyebrow">03 · {labels.voices}</p><h2>{labels.voices}</h2></div>
-    <p class="last-station-section-intro">{lang === 'pt' ? 'Diretrizes de voz transcritas do guia de estilo fornecido. As contagens abaixo são calculadas pelos campos de interlocutor da planilha.' : 'Voice directions transcribed from the supplied style guide. Counts below are derived from the CSV speaker field.'}</p>
+    <p class="last-station-section-intro">{lang === 'pt' ? 'As vozes seguem o tom cotidiano e sóbrio proposto para a história. As contagens abaixo refletem as falas atribuídas a cada personagem.' : 'The voices follow the story’s proposed grounded, everyday tone. Counts below reflect dialogue assigned to each character.'}</p>
     <div class="last-station-voice-grid">{voiceProfiles.map((profile) => <article><div><h3>{profile.key}</h3><span>{profile.count} {labels.entriesLabel}</span></div><p>{profile.note}</p></article>)}</div>
   </section>
 
@@ -97,7 +99,13 @@ const metaTitle = `${name} — Rabbit & Riddle`;
       <article><strong>{lastStationMetrics.entriesWithNotes}</strong><span>{labels.notesLabel}</span></article>
       <article><strong>{lastStationMetrics.byStatus['draft_review'] ?? 0}</strong><span>{labels.statusDraft}</span></article>
       <article><strong>{percentage}</strong><span>{labels.totalTranslation}</span></article>
-    </div><p>{lang === 'pt' ? 'As 12 notas existentes estão marcadas em português no próprio CSV. As outras 88 linhas não trazem nota de localização.' : 'The 12 supplied notes are written in Portuguese in the CSV itself. The other 88 rows contain no localization note.'}</p></div>
+    </div><p class="last-station-revision-notice">{labels.revisionNotice}</p>
+    <div class="last-station-revision-list">{reviewHistory.examples.map((example) => <article>
+      <div><h3>{labels.firstTranslation}</h3><p lang="pt-BR">{example.first_pt_BR}</p></div>
+      <div><h3>{labels.revisedTranslation}</h3><p lang="pt-BR">{example.revised_pt_BR}</p></div>
+      <div><h3>{labels.rationale}</h3><p lang={lang === 'pt' ? 'pt-BR' : 'en-GB'}>{lang === 'pt' ? example.rationale_pt_BR : example.rationale_en_GB}</p></div>
+    </article>)}</div>
+    <p><a href={reviewHistory.source_url} target="_blank" rel="noreferrer">{lang === 'pt' ? 'Registro da revisão no Notion' : 'Review record in Notion'} ↗</a></p></div>
   </section>
 
   <section class="paper-section last-station-section last-station-culture" id="cultural-adaptation">
@@ -110,7 +118,7 @@ const metaTitle = `${name} — Rabbit & Riddle`;
 
   <section class="paper-section last-station-section last-station-terminology" id="terminology-management">
     <div class="last-station-section-heading"><p class="eyebrow">07 · {labels.terminology}</p><h2>{labels.terminology}</h2></div>
-    <div class="last-station-copy-column"><p>{labels.terminologyBody}</p><p>{lang === 'pt' ? `Todos os ${lastStationMetrics.glossaryTerms} termos do arquivo estão marcados como provisional. As observações contextuais não existem em colunas separadas no glossário fornecido.` : `All ${lastStationMetrics.glossaryTerms} terms in the file are marked provisional. The supplied glossary has no separate contextual-notes column.`}</p></div>
+    <div class="last-station-copy-column"><p>{labels.terminologyBody}</p><p>{lang === 'pt' ? `Os ${lastStationMetrics.glossaryTerms} termos têm status provisório. A validação ferroviária especializada ainda está pendente.` : `All ${lastStationMetrics.glossaryTerms} terms have provisional status. Specialist railway validation is still pending.`}</p></div>
   </section>
 
   <section class="paper-section last-station-section last-station-deliverables" id="project-deliverables">
@@ -122,12 +130,13 @@ const metaTitle = `${name} — Rabbit & Riddle`;
     <div class="last-station-section-heading"><p class="eyebrow">09 · {labels.projectStatus}</p><h2>{labels.projectStatus}</h2></div>
     <div class="last-station-copy-column"><p>{labels.statusBody}</p><ul>
       <li>{lang === 'pt' ? 'Demonstração autoral; não encomendada por cliente comercial.' : 'Author-led demonstration; not commissioned by a commercial client.'}</li>
-      <li>{lang === 'pt' ? 'As 100 entradas estão em draft_review; os 30 termos estão provisional.' : 'All 100 strings are draft_review; all 30 terms are provisional.'}</li>
+      <li>{lang === 'pt' ? `${lastStationMetrics.totalEntries} entradas estão em draft_review; os ${lastStationMetrics.glossaryTerms} termos estão provisional.` : `All ${lastStationMetrics.totalEntries} strings are draft_review; all ${lastStationMetrics.glossaryTerms} terms are provisional.`}</li>
       <li>{lang === 'pt' ? 'A validação histórica ferroviária por especialistas permanece pendente.' : 'Specialist historical railway validation remains pending.'}</li>
       <li>{lang === 'pt' ? 'A revisão humana independente permanece pendente.' : 'Independent human review remains pending.'}</li>
       <li>{lang === 'pt' ? 'Não houve teste dentro de um jogo real. A prévia acima é uma simulação de interface do site.' : 'No testing took place inside a real game. The preview above is a website interface simulation.'}</li>
     </ul></div>
   </section>
+  <a class="next-project last-station-next" href={nextProjectHref}><span>{text.common.viewProject}</span><strong>{projectTitle(nextProject, lang)}</strong><span aria-hidden="true">→</span></a>
 </Site>
 
 <style is:global>
@@ -168,7 +177,7 @@ const metaTitle = `${name} — Rabbit & Riddle`;
   .last-station-section.dark-section .last-station-section-heading > p:last-child:not(.eyebrow), .last-station-section.dark-section .last-station-copy-column > p, .last-station-section.dark-section li { color: var(--ivory-dim); }
   .last-station-section.dark-section .last-station-section-heading h2 { color: var(--ivory-bright); }
   .last-station-workbench { grid-column: 1 / -1; min-width: 0; }
-  .last-station-controls { display: grid; grid-template-columns: minmax(240px,1.4fr) repeat(2,minmax(170px,.7fr)); gap: .8rem; }
+  .last-station-controls { display: grid; grid-template-columns: minmax(220px,1.4fr) repeat(3,minmax(140px,.7fr)); gap: .8rem; }
   .last-station-controls label, .last-station-glossary-heading label { display: grid; gap: .4rem; color: var(--gold-light); font: .63rem var(--font-mono); letter-spacing: .04em; }
   .last-station-controls input, .last-station-controls select, .last-station-glossary-heading input { width: 100%; min-height: 2.8rem; border: 1px solid var(--border); border-radius: 0; padding: .7rem .8rem; background: var(--ink); color: var(--ivory-bright); font: .85rem var(--font-body); }
   .last-station-result-count { margin: 1.2rem 0 .55rem; color: var(--sage); font: .68rem var(--font-mono); }
@@ -189,7 +198,8 @@ const metaTitle = `${name} — Rabbit & Riddle`;
   .last-station-active-head h3 { margin: .35rem 0; overflow-wrap: anywhere; color: var(--ivory-bright); font: 1.35rem var(--font-mono); }
   .last-station-badges { display: flex; flex-wrap: wrap; justify-content: end; gap: .4rem; }
   .last-station-badges span { border: 1px solid var(--border); padding: .35rem .5rem; color: var(--sage); font: .58rem var(--font-mono); text-transform: uppercase; }
-  .last-station-context { display: grid; gap: .35rem; margin: 1.3rem 0; padding: .85rem 1rem; border-left: 2px solid var(--gold); background: var(--wonderland); color: var(--ivory-dim); font-size: .82rem; }
+  .last-station-context { display: grid; gap: .75rem; margin: 1.3rem 0; padding: .85rem 1rem; border-left: 2px solid var(--gold); background: var(--wonderland); color: var(--ivory-dim); font-size: .82rem; }
+  .last-station-context > p { display: grid; gap: .2rem; margin: 0; }
   .last-station-context strong { color: var(--gold-light); font: .6rem var(--font-mono); text-transform: uppercase; }
   .last-station-view-controls { display: flex; justify-content: space-between; gap: .75rem; padding-bottom: .8rem; }
   .last-station-view-controls > div { display: flex; flex-wrap: wrap; gap: .4rem; }
@@ -208,6 +218,11 @@ const metaTitle = `${name} — Rabbit & Riddle`;
   .last-station-difference .is-equal { color: var(--ivory-dim); }
   .last-station-localization-note { margin-top: 1.4rem; padding: 1rem; border: 1px solid var(--border); }
   .last-station-localization-note p, .last-station-no-note { margin: .55rem 0 0; color: var(--ivory-dim); font-size: .82rem; }
+  .last-station-revision-notice { color: var(--ivory-dim); }
+  .last-station-revision-list { display: grid; gap: .65rem; margin: 1rem 0; }
+  .last-station-revision-list article { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 1rem; padding: 1rem; border: 1px solid var(--border); background: var(--paper-raised); }
+  .last-station-revision-list h3 { margin: 0 0 .45rem; color: var(--gold-light); font: .62rem var(--font-mono); text-transform: uppercase; }
+  .last-station-revision-list p { margin: 0; color: var(--ivory-dim); font-size: .85rem; }
   .station-interface { margin-top: 1.4rem; border: 1px solid var(--gold); background: #101316; }
   .station-interface-heading, .station-interface-footer { display: flex; justify-content: space-between; gap: .75rem; align-items: center; padding: .75rem 1rem; color: var(--gold-light); font: .6rem var(--font-mono); letter-spacing: .04em; }
   .station-platform-art { position: relative; min-height: 210px; overflow: hidden; background: linear-gradient(#20272b,#25302e 65%,#171a1a 65%); }
@@ -240,11 +255,15 @@ const metaTitle = `${name} — Rabbit & Riddle`;
     .last-station-download-grid { grid-template-columns: minmax(0,1fr); }
     .last-station-controls { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
     .last-station-controls .last-station-search { grid-column: 1 / -1; }
+    .last-station-revision-list article { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+    .last-station-revision-list article > div:last-child { grid-column: 1 / -1; }
   }
   @media (max-width: 560px) {
     .last-station-voice-grid { grid-template-columns: minmax(0,1fr); }
     .last-station-entry-list { grid-template-columns: minmax(0,1fr); }
     .last-station-active-head { display: grid; }
+    .last-station-revision-list article { grid-template-columns: minmax(0,1fr); }
+    .last-station-revision-list article > div:last-child { grid-column: auto; }
     .last-station-badges { justify-content: start; }
     .last-station-comparison { grid-template-columns: minmax(0,1fr); }
     .last-station-format-list > div { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: .5rem; }

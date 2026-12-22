@@ -52,20 +52,20 @@ export const projects: Project[] = [
       pt: "Uma aventura narrativa de mistério ambientada em uma estação ferroviária no interior da Inglaterra, em novembro de 1986, acompanhando uma funcionária durante as últimas semanas antes de seu fechamento.",
     },
     context: {
-      en: "A narrative mystery at a rural English railway station in November 1986. The CSV supplies scene context in Brazilian Portuguese only, so the workbench labels that field accordingly instead of presenting it as an English source context.",
-      pt: "Uma aventura narrativa de mistério ambientada em uma estação ferroviária no interior da Inglaterra, em novembro de 1986, acompanhando uma funcionária durante as últimas semanas antes de seu fechamento.",
+      en: "In November 1986, Evelyn Ward begins an evening shift at a rural English station scheduled to close. Ordinary duties, conversations and a late train that control does not expect leave room for several explanations.",
+      pt: "Em novembro de 1986, Evelyn Ward começa um turno da noite em uma estação do interior da Inglaterra prestes a fechar. As tarefas comuns, as conversas e um trem que a central não espera deixam espaço para diferentes explicações.",
     },
     objectives: {
       en: "Use natural Brazilian Portuguese while preserving the British setting, names, currency and cultural references. Follow the style guide’s character-voice directions and keep variables, tags and placeholders intact if present.",
       pt: "Usar português brasileiro natural preservando o cenário britânico, os nomes, a moeda e as referências culturais. Seguir as orientações de voz de personagem do guia de estilo e manter variáveis, tags e placeholders intactos quando presentes.",
     },
     challenges: {
-      en: "The style guide calls out British voices, period and railway terminology, date and time conventions, currency formatting, fidelity, orthography and readability. It explicitly says not to impose character limits without UI specifications.",
-      pt: "O guia de estilo destaca vozes britânicas, época e terminologia ferroviária, convenções de data e horário, formatação de moeda, fidelidade, ortografia e legibilidade. Ele orienta explicitamente a não impor limites de caracteres sem especificações de interface.",
+      en: "The chapter combines everyday station work, understated British dialogue and specialist railway terms. Context, speaker relationships and narrative intent guide choices where a direct word-for-word translation would sound unnatural.",
+      pt: "O capítulo combina o trabalho cotidiano da estação, diálogos britânicos contidos e termos ferroviários especializados. Contexto, relações entre interlocutores e intenção narrativa orientam escolhas em que uma tradução palavra por palavra soaria artificial.",
     },
     results: {
-      en: "The supplied files contain 100 draft-review strings and 30 provisional glossary terms. The style guide says the CSV incorporates proposed revisions with minor fidelity and orthographic adjustments. Review and historical validation remain pending.",
-      pt: "Os arquivos fornecidos contêm 100 strings em rascunho para revisão e 30 termos provisórios no glossário. O guia de estilo informa que o CSV incorpora revisões propostas, com pequenos ajustes de fidelidade e ortografia. A revisão e a validação histórica continuam pendentes.",
+      en: "The study presents 100 draft-review strings and 30 provisional glossary terms, alongside proposed revision examples preserved in the editorial history. Independent review, specialist historical validation and in-game testing remain pending.",
+      pt: "O estudo apresenta 100 strings em rascunho para revisão e 30 termos provisórios no glossário, além de exemplos de revisão propostos e preservados no histórico editorial. A revisão independente, a validação histórica especializada e os testes no jogo continuam pendentes.",
     },
     skills: {
       en: ["Narrative localization", "Character voice", "Cultural adaptation", "Terminology management"],
