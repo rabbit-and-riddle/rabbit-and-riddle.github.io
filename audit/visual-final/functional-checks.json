@@ -1,0 +1,84 @@
+{
+  "menu": "open/close passed, PT labels and tabindex passed",
+  "filter": "Narrative filter pressed; 2 of 3 cards visible",
+  "comparators": "single-language mode activated, isolated Astro React island",
+  "contact": "mailto href present; copy action updated role=status with address",
+  "notFound": {
+    "lang": "en",
+    "links": [
+      {
+        "href": "#main-content",
+        "text": "Skip to content"
+      },
+      {
+        "href": "/",
+        "text": "Rabbit & Riddle\nLOCALIZATION · LQA · TECHNICAL"
+      },
+      {
+        "href": "/",
+        "text": "Home"
+      },
+      {
+        "href": "/about/",
+        "text": "About"
+      },
+      {
+        "href": "/services/",
+        "text": "Services"
+      },
+      {
+        "href": "/portfolio/",
+        "text": "Portfolio"
+      },
+      {
+        "href": "/contact/",
+        "text": "Contact"
+      },
+      {
+        "href": "/pt-br/",
+        "text": "PT-BR"
+      },
+      {
+        "href": "/",
+        "text": "RETURN TO THE BEGINNING · EN"
+      },
+      {
+        "href": "/pt-br/",
+        "text": "VOLTAR AO COMEÇO · PT-BR"
+      },
+      {
+        "href": "/",
+        "text": "Rabbit & Riddle\nLOCALIZATION · LQA · TECHNICAL"
+      },
+      {
+        "href": "/",
+        "text": "Home"
+      },
+      {
+        "href": "/about/",
+        "text": "About"
+      },
+      {
+        "href": "/services/",
+        "text": "Services"
+      },
+      {
+        "href": "/portfolio/",
+        "text": "Portfolio"
+      },
+      {
+        "href": "/contact/",
+        "text": "Contact"
+      },
+      {
+        "href": "mailto:breno.soares.roc@gmail.com",
+        "text": "breno.soares.roc@gmail.com"
+      },
+      {
+        "href": "https://github.com/rabbit-and-riddle",
+        "text": "GitHub organization"
+      }
+    ],
+    "main": "♧\n\n404 · A WRONG TURNING\n\nOh dear! We’re all a little lost here.\n\nThis page seems to have wandered off the path. Let the white rabbit guide you back to familiar ground.\n\nRETURN TO THE BEGINNING · EN\nVOLTAR AO COMEÇO · PT-BR"
+  }
+}
