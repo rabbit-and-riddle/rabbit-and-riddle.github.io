@@ -10,6 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.astro/
 .output
 .vinxi
 .tanstack/**
@@ -30,3 +31,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Browser and accessibility audit captures are retained locally only.
+audit/**/*.png
+audit/**/lighthouse-*.json
+audit/**/axe-*.json
+playwright-report/
+test-results/

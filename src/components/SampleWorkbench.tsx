@@ -1,7 +1,7 @@
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Check, Code2, Columns2, Languages, MessageSquareText } from "lucide-react";
 import { localized, type Sample } from "@/lib/portfolio";
-import { useLanguage } from "@/lib/i18n";
+import type { Language } from "@/lib/i18n-data";
 
 function Highlighted({ text, emphasis }: { text: string; emphasis: string }) {
   if (!emphasis || !text.includes(emphasis)) return <>{text}</>;
@@ -19,14 +19,13 @@ function Count({ value, limit, label, limitLabel, within, over }: { value: strin
   return <span className={`character-count ${fits ? "fits" : "over"}`}>{value.length} / {limit} {label} · {fits ? within : over}<span className="sr-only">{limitLabel}</span></span>;
 }
 
-export function SampleWorkbench({ samples }: { samples: Sample[] }) {
-  const { lang, text } = useLanguage();
+export function SampleWorkbench({ samples, lang = "en", workbench, sampleLabel, demonstrationLabel }: { samples: Sample[]; lang?: Language; workbench: { compare: string; focus: string; original: string; translation: string; notes: string; variables: string; characters: string; limit: string; within: string; over: string; before: string; after: string; preview: string; choice: string }; sampleLabel: string; demonstrationLabel: string }) {
   const [activeId, setActiveId] = useState(samples[0]?.id ?? "");
   const [mode, setMode] = useState<"compare" | "focus">("compare");
   const [focusLang, setFocusLang] = useState<"en" | "pt">("pt");
   const active = samples.find((sample) => sample.id === activeId) ?? samples[0];
   if (!active) return null;
-  const t = text.workbench;
+  const t = workbench;
 
   const originalPanel = (
     <div className="translation-panel original-panel">
@@ -58,8 +57,8 @@ export function SampleWorkbench({ samples }: { samples: Sample[] }) {
         {(mode === "compare" || focusLang === "pt") && translationPanel}
       </div>
       <div className="sample-details">
-        <div className="translator-note"><MessageSquareText size={19} /><div><h4>{t.notes}</h4><p><Highlighted text={localized(active.note, lang)} emphasis={active.emphasis} /></p></div></div>
-        <div className="variable-list"><Code2 size={18} /><div><h4>{t.variables}</h4>{active.variables.length ? <div>{active.variables.map((variable) => <code key={variable}>{variable}</code>)}</div> : <p>—</p>}</div></div>
+        <div className="translator-note"><MessageSquareText size={19} /><div><h3>{t.notes}</h3><p><Highlighted text={localized(active.note, lang)} emphasis={active.emphasis} /></p></div></div>
+        <div className="variable-list"><Code2 size={18} /><div><h3>{t.variables}</h3>{active.variables.length ? <div>{active.variables.map((variable) => <code key={variable}>{variable}</code>)}</div> : <p>—</p>}</div></div>
       </div>
       {active.before && <div className="before-after"><div><span>{t.before}</span><p>{active.before}</p></div><div><span>{t.after}</span><p><Highlighted text={active.translation} emphasis={active.emphasis} /></p></div></div>}
       <div className="game-preview">
@@ -68,7 +67,7 @@ export function SampleWorkbench({ samples }: { samples: Sample[] }) {
           <div className="game-moon" /><div className="game-hills" /><div className="game-character" />
           <div className="dialogue-box"><span className="dialogue-speaker">{active.speaker}</span><p>{focusLang === "en" && mode === "focus" ? active.original : active.translation}</p><span className="dialogue-next">◆</span></div>
         </div>
-        <div className="preview-check"><Check size={14} />{text.common.sample} · {text.common.demonstration}</div>
+        <div className="preview-check"><Check size={14} />{sampleLabel} · {demonstrationLabel}</div>
       </div>
     </div>
   );

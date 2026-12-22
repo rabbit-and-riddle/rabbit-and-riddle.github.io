@@ -1,0 +1,9 @@
+---
+import Site from '@/layouts/Site.astro';
+import { copy } from '@/lib/i18n-data';
+import BrandMark from '@/components/BrandMark.astro';
+const text=copy.en;
+---
+<Site title="404 — Rabbit & Riddle" description={text.notFound.body} current="/">
+  <section class="not-found"><div class="not-found-rabbit" aria-hidden="true"><BrandMark /></div><p class="eyebrow">404 · A WRONG TURNING</p><h1>{text.notFound.title}</h1><p>{text.notFound.body}</p><div class="hero-actions"><a href="/" class="button button-primary">{text.notFound.button} · EN</a><a href="/pt-br/" class="button button-ghost">Voltar ao começo · PT-BR</a></div></section>
+</Site>

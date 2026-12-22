@@ -1,0 +1,962 @@
+[
+  {
+    "requested": 360,
+    "route": "/",
+    "cw": 345,
+    "inner": 360,
+    "lang": "en",
+    "sw": 345,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 360,
+    "route": "/about/",
+    "cw": 345,
+    "inner": 360,
+    "lang": "en",
+    "sw": 345,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 360,
+    "route": "/services/",
+    "cw": 345,
+    "inner": 360,
+    "lang": "en",
+    "sw": 345,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 360,
+    "route": "/portfolio/",
+    "cw": 345,
+    "inner": 360,
+    "lang": "en",
+    "sw": 345,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 360,
+    "route": "/contact/",
+    "cw": 345,
+    "inner": 360,
+    "lang": "en",
+    "sw": 345,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 360,
+    "route": "/portfolio/the-hollow-star/",
+    "cw": 345,
+    "inner": 360,
+    "lang": "en",
+    "sw": 345,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 360,
+    "route": "/portfolio/clockwork-menus/",
+    "cw": 345,
+    "inner": 360,
+    "lang": "en",
+    "sw": 345,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 360,
+    "route": "/portfolio/the-crooked-path/",
+    "cw": 345,
+    "inner": 360,
+    "lang": "en",
+    "sw": 345,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 360,
+    "route": "/pt-br/",
+    "cw": 345,
+    "inner": 360,
+    "lang": "pt-BR",
+    "sw": 345,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 360,
+    "route": "/pt-br/about/",
+    "cw": 345,
+    "inner": 360,
+    "lang": "pt-BR",
+    "sw": 345,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 360,
+    "route": "/pt-br/services/",
+    "cw": 345,
+    "inner": 360,
+    "lang": "pt-BR",
+    "sw": 345,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 360,
+    "route": "/pt-br/portfolio/",
+    "cw": 345,
+    "inner": 360,
+    "lang": "pt-BR",
+    "sw": 345,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 360,
+    "route": "/pt-br/contact/",
+    "cw": 345,
+    "inner": 360,
+    "lang": "pt-BR",
+    "sw": 345,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 360,
+    "route": "/pt-br/portfolio/the-hollow-star/",
+    "cw": 345,
+    "inner": 360,
+    "lang": "pt-BR",
+    "sw": 345,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 360,
+    "route": "/pt-br/portfolio/clockwork-menus/",
+    "cw": 345,
+    "inner": 360,
+    "lang": "pt-BR",
+    "sw": 345,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 360,
+    "route": "/pt-br/portfolio/the-crooked-path/",
+    "cw": 345,
+    "inner": 360,
+    "lang": "pt-BR",
+    "sw": 345,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 390,
+    "route": "/",
+    "cw": 375,
+    "inner": 390,
+    "lang": "en",
+    "sw": 375,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 390,
+    "route": "/about/",
+    "cw": 375,
+    "inner": 390,
+    "lang": "en",
+    "sw": 375,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 390,
+    "route": "/services/",
+    "cw": 375,
+    "inner": 390,
+    "lang": "en",
+    "sw": 375,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 390,
+    "route": "/portfolio/",
+    "cw": 375,
+    "inner": 390,
+    "lang": "en",
+    "sw": 375,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 390,
+    "route": "/contact/",
+    "cw": 375,
+    "inner": 390,
+    "lang": "en",
+    "sw": 375,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 390,
+    "route": "/portfolio/the-hollow-star/",
+    "cw": 375,
+    "inner": 390,
+    "lang": "en",
+    "sw": 375,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 390,
+    "route": "/portfolio/clockwork-menus/",
+    "cw": 375,
+    "inner": 390,
+    "lang": "en",
+    "sw": 375,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 390,
+    "route": "/portfolio/the-crooked-path/",
+    "cw": 375,
+    "inner": 390,
+    "lang": "en",
+    "sw": 375,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 390,
+    "route": "/pt-br/",
+    "cw": 375,
+    "inner": 390,
+    "lang": "pt-BR",
+    "sw": 375,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 390,
+    "route": "/pt-br/about/",
+    "cw": 375,
+    "inner": 390,
+    "lang": "pt-BR",
+    "sw": 375,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 390,
+    "route": "/pt-br/services/",
+    "cw": 375,
+    "inner": 390,
+    "lang": "pt-BR",
+    "sw": 375,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 390,
+    "route": "/pt-br/portfolio/",
+    "cw": 375,
+    "inner": 390,
+    "lang": "pt-BR",
+    "sw": 375,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 390,
+    "route": "/pt-br/contact/",
+    "cw": 375,
+    "inner": 390,
+    "lang": "pt-BR",
+    "sw": 375,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 390,
+    "route": "/pt-br/portfolio/the-hollow-star/",
+    "cw": 375,
+    "inner": 390,
+    "lang": "pt-BR",
+    "sw": 375,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 390,
+    "route": "/pt-br/portfolio/clockwork-menus/",
+    "cw": 375,
+    "inner": 390,
+    "lang": "pt-BR",
+    "sw": 375,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 390,
+    "route": "/pt-br/portfolio/the-crooked-path/",
+    "cw": 375,
+    "inner": 390,
+    "lang": "pt-BR",
+    "sw": 375,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 768,
+    "route": "/",
+    "cw": 753,
+    "inner": 768,
+    "lang": "en",
+    "sw": 753,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 768,
+    "route": "/about/",
+    "cw": 753,
+    "inner": 768,
+    "lang": "en",
+    "sw": 753,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 768,
+    "route": "/services/",
+    "cw": 753,
+    "inner": 768,
+    "lang": "en",
+    "sw": 753,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 768,
+    "route": "/portfolio/",
+    "cw": 753,
+    "inner": 768,
+    "lang": "en",
+    "sw": 753,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 768,
+    "route": "/contact/",
+    "cw": 753,
+    "inner": 768,
+    "lang": "en",
+    "sw": 753,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 768,
+    "route": "/portfolio/the-hollow-star/",
+    "cw": 753,
+    "inner": 768,
+    "lang": "en",
+    "sw": 753,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 768,
+    "route": "/portfolio/clockwork-menus/",
+    "cw": 753,
+    "inner": 768,
+    "lang": "en",
+    "sw": 753,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 768,
+    "route": "/portfolio/the-crooked-path/",
+    "cw": 753,
+    "inner": 768,
+    "lang": "en",
+    "sw": 753,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 768,
+    "route": "/pt-br/",
+    "cw": 753,
+    "inner": 768,
+    "lang": "pt-BR",
+    "sw": 753,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 768,
+    "route": "/pt-br/about/",
+    "cw": 753,
+    "inner": 768,
+    "lang": "pt-BR",
+    "sw": 753,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 768,
+    "route": "/pt-br/services/",
+    "cw": 753,
+    "inner": 768,
+    "lang": "pt-BR",
+    "sw": 753,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 768,
+    "route": "/pt-br/portfolio/",
+    "cw": 753,
+    "inner": 768,
+    "lang": "pt-BR",
+    "sw": 753,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 768,
+    "route": "/pt-br/contact/",
+    "cw": 753,
+    "inner": 768,
+    "lang": "pt-BR",
+    "sw": 753,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 768,
+    "route": "/pt-br/portfolio/the-hollow-star/",
+    "cw": 753,
+    "inner": 768,
+    "lang": "pt-BR",
+    "sw": 753,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 768,
+    "route": "/pt-br/portfolio/clockwork-menus/",
+    "cw": 753,
+    "inner": 768,
+    "lang": "pt-BR",
+    "sw": 753,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 768,
+    "route": "/pt-br/portfolio/the-crooked-path/",
+    "cw": 753,
+    "inner": 768,
+    "lang": "pt-BR",
+    "sw": 753,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1024,
+    "route": "/",
+    "cw": 1009,
+    "inner": 1024,
+    "lang": "en",
+    "sw": 1009,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1024,
+    "route": "/about/",
+    "cw": 1009,
+    "inner": 1024,
+    "lang": "en",
+    "sw": 1009,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1024,
+    "route": "/services/",
+    "cw": 1009,
+    "inner": 1024,
+    "lang": "en",
+    "sw": 1009,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1024,
+    "route": "/portfolio/",
+    "cw": 1009,
+    "inner": 1024,
+    "lang": "en",
+    "sw": 1009,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1024,
+    "route": "/contact/",
+    "cw": 1009,
+    "inner": 1024,
+    "lang": "en",
+    "sw": 1009,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1024,
+    "route": "/portfolio/the-hollow-star/",
+    "cw": 1009,
+    "inner": 1024,
+    "lang": "en",
+    "sw": 1009,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1024,
+    "route": "/portfolio/clockwork-menus/",
+    "cw": 1009,
+    "inner": 1024,
+    "lang": "en",
+    "sw": 1009,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1024,
+    "route": "/portfolio/the-crooked-path/",
+    "cw": 1009,
+    "inner": 1024,
+    "lang": "en",
+    "sw": 1009,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1024,
+    "route": "/pt-br/",
+    "cw": 1009,
+    "inner": 1024,
+    "lang": "pt-BR",
+    "sw": 1009,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1024,
+    "route": "/pt-br/about/",
+    "cw": 1009,
+    "inner": 1024,
+    "lang": "pt-BR",
+    "sw": 1009,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1024,
+    "route": "/pt-br/services/",
+    "cw": 1009,
+    "inner": 1024,
+    "lang": "pt-BR",
+    "sw": 1009,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1024,
+    "route": "/pt-br/portfolio/",
+    "cw": 1009,
+    "inner": 1024,
+    "lang": "pt-BR",
+    "sw": 1009,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1024,
+    "route": "/pt-br/contact/",
+    "cw": 1009,
+    "inner": 1024,
+    "lang": "pt-BR",
+    "sw": 1009,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1024,
+    "route": "/pt-br/portfolio/the-hollow-star/",
+    "cw": 1009,
+    "inner": 1024,
+    "lang": "pt-BR",
+    "sw": 1009,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1024,
+    "route": "/pt-br/portfolio/clockwork-menus/",
+    "cw": 1009,
+    "inner": 1024,
+    "lang": "pt-BR",
+    "sw": 1009,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1024,
+    "route": "/pt-br/portfolio/the-crooked-path/",
+    "cw": 1009,
+    "inner": 1024,
+    "lang": "pt-BR",
+    "sw": 1009,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1440,
+    "route": "/",
+    "cw": 1425,
+    "inner": 1440,
+    "lang": "en",
+    "sw": 1425,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1440,
+    "route": "/about/",
+    "cw": 1425,
+    "inner": 1440,
+    "lang": "en",
+    "sw": 1425,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1440,
+    "route": "/services/",
+    "cw": 1425,
+    "inner": 1440,
+    "lang": "en",
+    "sw": 1425,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1440,
+    "route": "/portfolio/",
+    "cw": 1425,
+    "inner": 1440,
+    "lang": "en",
+    "sw": 1425,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1440,
+    "route": "/contact/",
+    "cw": 1425,
+    "inner": 1440,
+    "lang": "en",
+    "sw": 1425,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1440,
+    "route": "/portfolio/the-hollow-star/",
+    "cw": 1425,
+    "inner": 1440,
+    "lang": "en",
+    "sw": 1425,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1440,
+    "route": "/portfolio/clockwork-menus/",
+    "cw": 1425,
+    "inner": 1440,
+    "lang": "en",
+    "sw": 1425,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1440,
+    "route": "/portfolio/the-crooked-path/",
+    "cw": 1425,
+    "inner": 1440,
+    "lang": "en",
+    "sw": 1425,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1440,
+    "route": "/pt-br/",
+    "cw": 1425,
+    "inner": 1440,
+    "lang": "pt-BR",
+    "sw": 1425,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1440,
+    "route": "/pt-br/about/",
+    "cw": 1425,
+    "inner": 1440,
+    "lang": "pt-BR",
+    "sw": 1425,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1440,
+    "route": "/pt-br/services/",
+    "cw": 1425,
+    "inner": 1440,
+    "lang": "pt-BR",
+    "sw": 1425,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1440,
+    "route": "/pt-br/portfolio/",
+    "cw": 1425,
+    "inner": 1440,
+    "lang": "pt-BR",
+    "sw": 1425,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1440,
+    "route": "/pt-br/contact/",
+    "cw": 1425,
+    "inner": 1440,
+    "lang": "pt-BR",
+    "sw": 1425,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1440,
+    "route": "/pt-br/portfolio/the-hollow-star/",
+    "cw": 1425,
+    "inner": 1440,
+    "lang": "pt-BR",
+    "sw": 1425,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1440,
+    "route": "/pt-br/portfolio/clockwork-menus/",
+    "cw": 1425,
+    "inner": 1440,
+    "lang": "pt-BR",
+    "sw": 1425,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1440,
+    "route": "/pt-br/portfolio/the-crooked-path/",
+    "cw": 1425,
+    "inner": 1440,
+    "lang": "pt-BR",
+    "sw": 1425,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1920,
+    "route": "/",
+    "cw": 1905,
+    "inner": 1920,
+    "lang": "en",
+    "sw": 1905,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1920,
+    "route": "/about/",
+    "cw": 1905,
+    "inner": 1920,
+    "lang": "en",
+    "sw": 1905,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1920,
+    "route": "/services/",
+    "cw": 1905,
+    "inner": 1920,
+    "lang": "en",
+    "sw": 1905,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1920,
+    "route": "/portfolio/",
+    "cw": 1905,
+    "inner": 1920,
+    "lang": "en",
+    "sw": 1905,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1920,
+    "route": "/contact/",
+    "cw": 1905,
+    "inner": 1920,
+    "lang": "en",
+    "sw": 1905,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1920,
+    "route": "/portfolio/the-hollow-star/",
+    "cw": 1905,
+    "inner": 1920,
+    "lang": "en",
+    "sw": 1905,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1920,
+    "route": "/portfolio/clockwork-menus/",
+    "cw": 1905,
+    "inner": 1920,
+    "lang": "en",
+    "sw": 1905,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1920,
+    "route": "/portfolio/the-crooked-path/",
+    "cw": 1905,
+    "inner": 1920,
+    "lang": "en",
+    "sw": 1905,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1920,
+    "route": "/pt-br/",
+    "cw": 1905,
+    "inner": 1920,
+    "lang": "pt-BR",
+    "sw": 1905,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1920,
+    "route": "/pt-br/about/",
+    "cw": 1905,
+    "inner": 1920,
+    "lang": "pt-BR",
+    "sw": 1905,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1920,
+    "route": "/pt-br/services/",
+    "cw": 1905,
+    "inner": 1920,
+    "lang": "pt-BR",
+    "sw": 1905,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1920,
+    "route": "/pt-br/portfolio/",
+    "cw": 1905,
+    "inner": 1920,
+    "lang": "pt-BR",
+    "sw": 1905,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1920,
+    "route": "/pt-br/contact/",
+    "cw": 1905,
+    "inner": 1920,
+    "lang": "pt-BR",
+    "sw": 1905,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1920,
+    "route": "/pt-br/portfolio/the-hollow-star/",
+    "cw": 1905,
+    "inner": 1920,
+    "lang": "pt-BR",
+    "sw": 1905,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1920,
+    "route": "/pt-br/portfolio/clockwork-menus/",
+    "cw": 1905,
+    "inner": 1920,
+    "lang": "pt-BR",
+    "sw": 1905,
+    "overflow": false,
+    "viewportMismatch": false
+  },
+  {
+    "requested": 1920,
+    "route": "/pt-br/portfolio/the-crooked-path/",
+    "cw": 1905,
+    "inner": 1920,
+    "lang": "pt-BR",
+    "sw": 1905,
+    "overflow": false,
+    "viewportMismatch": false
+  }
+]

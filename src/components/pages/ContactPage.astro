@@ -1,0 +1,50 @@
+---
+import Site from '@/layouts/Site.astro';
+import { copy, type Language } from '@/lib/i18n-data';
+const { lang = 'en' } = Astro.props as { lang?: Language };
+const text = copy[lang];
+const path = (en: string, pt: string) => lang === 'pt' ? pt : en;
+import { CONTACT_EMAIL, buildMailto } from '@/lib/contact';
+---
+<Site title={text.meta.contact.title} description={text.meta.contact.description} current={path('/contact/','/pt-br/contact/')} lang={lang}>
+  <section class="page-hero page-hero-contact"><div class="page-hero-number" aria-hidden="true">R<span>&amp;</span>R</div><div class="page-hero-content"><p class="eyebrow hero-enter">{text.contact.eyebrow}</p><h1 class="hero-enter delay-1">{text.contact.title}</h1><p class="page-hero-lead hero-enter delay-2">{text.contact.lead}</p></div><div class="page-hero-sigil" aria-hidden="true"><span>?</span></div></section>
+  <section class="contact-section"><div class="contact-layout"><aside class="contact-aside"><div class="wax-seal" aria-hidden="true">R<span>&amp;</span>R</div><p>{text.contact.direct}</p><a href={`mailto:${CONTACT_EMAIL}`}>✉ {CONTACT_EMAIL}</a><button type="button" class="copy-button" data-copy>{text.contact.copy}</button><span class="copy-status" role="status" aria-live="polite"></span><div class="contact-postmark" aria-hidden="true"><span>WONDERLAND</span><span>EN → PT-BR</span><span>✦ ✦ ✦</span></div></aside>
+    <form class="letter-form" data-letter-form data-mail-subject={text.contact.subject} data-label-name={text.contact.name} data-label-studio={text.contact.studio} data-label-email={text.contact.email} data-label-project={text.contact.project} data-label-service={text.contact.service} data-copy-success={text.contact.copied} data-copy-failure={text.contact.copyFailed}><div class="letter-heading"><span>RABBIT &amp; RIDDLE</span><span>EN · PT-BR</span></div>
+      <div class="letter-fields-two"><label class="letter-field"><span>{text.contact.name} <b aria-hidden="true">*</b></span><input name="name" autocomplete="name" required placeholder={text.contact.placeholderName}/></label><label class="letter-field"><span>{text.contact.studio}<small>{text.contact.optional}</small></span><input name="studio" placeholder={text.contact.placeholderStudio}/></label></div>
+      <div class="letter-fields-two"><label class="letter-field"><span>{text.contact.email} <b aria-hidden="true">*</b></span><input name="email" type="email" autocomplete="email" required placeholder={text.contact.placeholderEmail}/></label><label class="letter-field"><span>{text.contact.project}<small>{text.contact.optional}</small></span><input name="project" placeholder={text.contact.placeholderProject}/></label></div>
+      <label class="letter-field"><span>{text.contact.service}<small>{text.contact.optional}</small></span><select name="service"><option value="">{text.contact.select}</option>{text.servicesList.map(service=><option>{service.title}</option>)}<option>{text.contact.general}</option></select></label>
+      <label class="letter-field"><span>{text.contact.message} <b aria-hidden="true">*</b></span><textarea name="message" required rows="6" placeholder={text.contact.placeholderMessage}></textarea></label>
+      <p class="form-error" data-error role="alert" hidden>{text.contact.error}</p><div class="letter-submit"><p>{text.contact.notice}</p><button class="button button-primary" type="submit">{text.contact.submit} ↗</button></div><div class="letter-signoff" aria-hidden="true">Yours curiously, <i>the next chapter</i></div>
+    </form></div></section>
+</Site>
+<script>
+  import { CONTACT_EMAIL, buildMailto } from '@/lib/contact';
+  const form=document.querySelector('[data-letter-form]');
+  form?.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const mailto=buildMailto({name:String(data.get('name')||''),studio:String(data.get('studio')||''),email:String(data.get('email')||''),project:String(data.get('project')||''),service:String(data.get('service')||''),message:String(data.get('message')||'')},form.dataset.mailSubject,{name:form.dataset.labelName,studio:form.dataset.labelStudio,email:form.dataset.labelEmail,project:form.dataset.labelProject,service:form.dataset.labelService});const intent=new CustomEvent('contact:mailto',{cancelable:true,detail:{url:mailto}});if(form.dispatchEvent(intent))window.location.href=mailto});
+  document.querySelector('[data-copy]')?.addEventListener('click', async (event) => {
+    const button = event.currentTarget;
+    const status = document.querySelector('.copy-status');
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      copied = true;
+    } catch {
+      const temporaryInput = document.createElement('textarea');
+      temporaryInput.value = CONTACT_EMAIL;
+      temporaryInput.setAttribute('readonly', '');
+      temporaryInput.style.position = 'fixed';
+      temporaryInput.style.left = '-9999px';
+      document.body.appendChild(temporaryInput);
+      temporaryInput.select();
+      copied = document.execCommand('copy');
+      temporaryInput.remove();
+    }
+
+    if (copied) {
+      button.textContent = form.dataset.copySuccess;
+      if (status) status.textContent = form.dataset.copySuccess;
+    } else if (status) {
+      status.textContent = form.dataset.copyFailure;
+    }
+  });
+</script>

@@ -1,0 +1,17 @@
+---
+import Site from '@/layouts/Site.astro';
+import { copy, type Language } from '@/lib/i18n-data';
+const { lang = 'en' } = Astro.props as { lang?: Language };
+const text = copy[lang];
+const path = (en: string, pt: string) => lang === 'pt' ? pt : en;
+import { projects } from '@/lib/portfolio';
+import { ProjectCover } from '@/components/Ornaments';
+const filters = Object.entries(text.portfolio.filters);
+---
+<Site title={text.meta.portfolio.title} description={text.meta.portfolio.description} current={path('/portfolio/','/pt-br/portfolio/')} lang={lang}>
+  <section class="page-hero page-hero-portfolio"><div class="page-hero-number" aria-hidden="true">R<span>&amp;</span>R</div><div class="page-hero-content"><p class="eyebrow hero-enter">{text.portfolio.eyebrow}</p><h1 class="hero-enter delay-1">{text.portfolio.title}</h1><p class="page-hero-lead hero-enter delay-2">{text.portfolio.lead}</p><p class="portfolio-disclaimer">{text.portfolio.disclaimer}</p></div><div class="page-hero-sigil" aria-hidden="true"><span>?</span></div></section>
+  <section class="paper-section cabinet-section"><div class="portfolio-filters" role="group" aria-label={text.portfolio.filter}>{filters.map(([key,label],i)=><button type="button" data-filter={key} class:list={['portfolio-filter',i===0?'active':'']} aria-pressed={i===0}>{label}</button>)}</div>
+    <h2 class="sr-only">{text.portfolio.title}</h2><div class="project-grid cabinet-grid">{projects.map((project,index)=><article class={`project-card project-card-${index%3}`} data-project data-categories={project.categories.join(' ')}><a href={path(`/portfolio/${project.slug}/`,`/pt-br/portfolio/${project.slug}/`)} class="project-card-link"><div class="project-cover-wrap"><ProjectCover variant={project.cover} title={`${project.title} — ${project.kind[lang]}`} /><span class="project-number">{project.number}</span><span class="project-status">{text.common.demonstration}</span></div><div class="project-card-body"><div><p class="project-kind">{project.kind[lang]}</p><h3>{project.title}</h3></div><span class="project-arrow" aria-hidden="true">↗</span><p>{project.summary[lang]}</p><div class="project-meta"><span>{project.source} → PT-BR</span><span>{project.skills[lang].slice(0,2).join(' · ')}</span></div></div></a></article>)}</div><p data-empty hidden>{text.portfolio.empty}</p>
+  </section>
+</Site>
+<script>const buttons=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('[data-project]')],empty=document.querySelector('[data-empty]');buttons.forEach(button=>button.addEventListener('click',()=>{const category=button.dataset.filter;buttons.forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});let shown=0;cards.forEach(card=>{const visible=category==='all'||card.dataset.categories.split(' ').includes(category);card.hidden=!visible;if(visible)shown++});empty.hidden=shown>0}));</script>

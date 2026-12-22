@@ -1,0 +1,274 @@
+[
+  {
+    "route": "/",
+    "data": {
+      "canonical": "https://rabbit-and-riddle.github.io/",
+      "emptyLinks": [
+        "<a href=\"/\" tabindex=\"-1\"><span>01</span>Home</a>",
+        "<a href=\"/about/\" tabindex=\"-1\"><span>02</span>About</a>",
+        "<a href=\"/services/\" tabindex=\"-1\"><span>03</span>Services</a>",
+        "<a href=\"/portfolio/\" tabindex=\"-1\"><span>04</span>Portfolio</a>",
+        "<a href=\"/contact/\" tabindex=\"-1\"><span>05</span>Contact</a>",
+        "<a href=\"/pt-br/\">PT-BR</a>"
+      ],
+      "lang": "en",
+      "missingAlt": 0,
+      "switch": "/pt-br/"
+    }
+  },
+  {
+    "route": "/about/",
+    "data": {
+      "canonical": "https://rabbit-and-riddle.github.io/about/",
+      "emptyLinks": [
+        "<a href=\"/\" tabindex=\"-1\"><span>01</span>Home</a>",
+        "<a href=\"/about/\" tabindex=\"-1\"><span>02</span>About</a>",
+        "<a href=\"/services/\" tabindex=\"-1\"><span>03</span>Services</a>",
+        "<a href=\"/portfolio/\" tabindex=\"-1\"><span>04</span>Portfolio</a>",
+        "<a href=\"/contact/\" tabindex=\"-1\"><span>05</span>Contact</a>",
+        "<a href=\"/pt-br/about/\">PT-BR</a>"
+      ],
+      "lang": "en",
+      "missingAlt": 0,
+      "switch": "/pt-br/about/"
+    }
+  },
+  {
+    "route": "/services/",
+    "data": {
+      "canonical": "https://rabbit-and-riddle.github.io/services/",
+      "emptyLinks": [
+        "<a href=\"/\" tabindex=\"-1\"><span>01</span>Home</a>",
+        "<a href=\"/about/\" tabindex=\"-1\"><span>02</span>About</a>",
+        "<a href=\"/services/\" tabindex=\"-1\"><span>03</span>Services</a>",
+        "<a href=\"/portfolio/\" tabindex=\"-1\"><span>04</span>Portfolio</a>",
+        "<a href=\"/contact/\" tabindex=\"-1\"><span>05</span>Contact</a>",
+        "<a href=\"/pt-br/services/\">PT-BR</a>"
+      ],
+      "lang": "en",
+      "missingAlt": 0,
+      "switch": "/pt-br/services/"
+    }
+  },
+  {
+    "route": "/portfolio/",
+    "data": {
+      "canonical": "https://rabbit-and-riddle.github.io/portfolio/",
+      "emptyLinks": [
+        "<a href=\"/\" tabindex=\"-1\"><span>01</span>Home</a>",
+        "<a href=\"/about/\" tabindex=\"-1\"><span>02</span>About</a>",
+        "<a href=\"/services/\" tabindex=\"-1\"><span>03</span>Services</a>",
+        "<a href=\"/portfolio/\" tabindex=\"-1\"><span>04</span>Portfolio</a>",
+        "<a href=\"/contact/\" tabindex=\"-1\"><span>05</span>Contact</a>",
+        "<a href=\"/pt-br/portfolio/\">PT-BR</a>"
+      ],
+      "lang": "en",
+      "missingAlt": 0,
+      "switch": "/pt-br/portfolio/"
+    }
+  },
+  {
+    "route": "/contact/",
+    "data": {
+      "canonical": "https://rabbit-and-riddle.github.io/contact/",
+      "emptyLinks": [
+        "<a href=\"/\" tabindex=\"-1\"><span>01</span>Home</a>",
+        "<a href=\"/about/\" tabindex=\"-1\"><span>02</span>About</a>",
+        "<a href=\"/services/\" tabindex=\"-1\"><span>03</span>Services</a>",
+        "<a href=\"/portfolio/\" tabindex=\"-1\"><span>04</span>Portfolio</a>",
+        "<a href=\"/contact/\" tabindex=\"-1\"><span>05</span>Contact</a>",
+        "<a href=\"/pt-br/contact/\">PT-BR</a>"
+      ],
+      "lang": "en",
+      "missingAlt": 0,
+      "switch": "/pt-br/contact/"
+    }
+  },
+  {
+    "route": "/portfolio/the-hollow-star/",
+    "data": {
+      "canonical": "https://rabbit-and-riddle.github.io/portfolio/the-hollow-star/",
+      "emptyLinks": [
+        "<a href=\"/\" tabindex=\"-1\"><span>01</span>Home</a>",
+        "<a href=\"/about/\" tabindex=\"-1\"><span>02</span>About</a>",
+        "<a href=\"/services/\" tabindex=\"-1\"><span>03</span>Services</a>",
+        "<a href=\"/portfolio/\" tabindex=\"-1\"><span>04</span>Portfolio</a>",
+        "<a href=\"/contact/\" tabindex=\"-1\"><span>05</span>Contact</a>",
+        "<a href=\"/pt-br/portfolio/the-hollow-star/\">PT-BR</a>"
+      ],
+      "lang": "en",
+      "missingAlt": 0,
+      "switch": "/pt-br/portfolio/the-hollow-star/"
+    }
+  },
+  {
+    "route": "/portfolio/clockwork-menus/",
+    "data": {
+      "canonical": "https://rabbit-and-riddle.github.io/portfolio/clockwork-menus/",
+      "emptyLinks": [
+        "<a href=\"/\" tabindex=\"-1\"><span>01</span>Home</a>",
+        "<a href=\"/about/\" tabindex=\"-1\"><span>02</span>About</a>",
+        "<a href=\"/services/\" tabindex=\"-1\"><span>03</span>Services</a>",
+        "<a href=\"/portfolio/\" tabindex=\"-1\"><span>04</span>Portfolio</a>",
+        "<a href=\"/contact/\" tabindex=\"-1\"><span>05</span>Contact</a>",
+        "<a href=\"/pt-br/portfolio/clockwork-menus/\">PT-BR</a>"
+      ],
+      "lang": "en",
+      "missingAlt": 0,
+      "switch": "/pt-br/portfolio/clockwork-menus/"
+    }
+  },
+  {
+    "route": "/portfolio/the-crooked-path/",
+    "data": {
+      "canonical": "https://rabbit-and-riddle.github.io/portfolio/the-crooked-path/",
+      "emptyLinks": [
+        "<a href=\"/\" tabindex=\"-1\"><span>01</span>Home</a>",
+        "<a href=\"/about/\" tabindex=\"-1\"><span>02</span>About</a>",
+        "<a href=\"/services/\" tabindex=\"-1\"><span>03</span>Services</a>",
+        "<a href=\"/portfolio/\" tabindex=\"-1\"><span>04</span>Portfolio</a>",
+        "<a href=\"/contact/\" tabindex=\"-1\"><span>05</span>Contact</a>",
+        "<a href=\"/pt-br/portfolio/the-crooked-path/\">PT-BR</a>"
+      ],
+      "lang": "en",
+      "missingAlt": 0,
+      "switch": "/pt-br/portfolio/the-crooked-path/"
+    }
+  },
+  {
+    "route": "/pt-br/",
+    "data": {
+      "canonical": "https://rabbit-and-riddle.github.io/pt-br/",
+      "emptyLinks": [
+        "<a href=\"/pt-br/\" tabindex=\"-1\"><span>01</span>Início</a>",
+        "<a href=\"/pt-br/about/\" tabindex=\"-1\"><span>02</span>Sobre</a>",
+        "<a href=\"/pt-br/services/\" tabindex=\"-1\"><span>03</span>Serviços</a>",
+        "<a href=\"/pt-br/portfolio/\" tabindex=\"-1\"><span>04</span>Portfólio</a>",
+        "<a href=\"/pt-br/contact/\" tabindex=\"-1\"><span>05</span>Contato</a>",
+        "<a href=\"/\">EN</a>"
+      ],
+      "lang": "pt-BR",
+      "missingAlt": 0,
+      "switch": "/"
+    }
+  },
+  {
+    "route": "/pt-br/about/",
+    "data": {
+      "canonical": "https://rabbit-and-riddle.github.io/pt-br/about/",
+      "emptyLinks": [
+        "<a href=\"/pt-br/\" tabindex=\"-1\"><span>01</span>Início</a>",
+        "<a href=\"/pt-br/about/\" tabindex=\"-1\"><span>02</span>Sobre</a>",
+        "<a href=\"/pt-br/services/\" tabindex=\"-1\"><span>03</span>Serviços</a>",
+        "<a href=\"/pt-br/portfolio/\" tabindex=\"-1\"><span>04</span>Portfólio</a>",
+        "<a href=\"/pt-br/contact/\" tabindex=\"-1\"><span>05</span>Contato</a>",
+        "<a href=\"/about/\">EN</a>"
+      ],
+      "lang": "pt-BR",
+      "missingAlt": 0,
+      "switch": "/about/"
+    }
+  },
+  {
+    "route": "/pt-br/services/",
+    "data": {
+      "canonical": "https://rabbit-and-riddle.github.io/pt-br/services/",
+      "emptyLinks": [
+        "<a href=\"/pt-br/\" tabindex=\"-1\"><span>01</span>Início</a>",
+        "<a href=\"/pt-br/about/\" tabindex=\"-1\"><span>02</span>Sobre</a>",
+        "<a href=\"/pt-br/services/\" tabindex=\"-1\"><span>03</span>Serviços</a>",
+        "<a href=\"/pt-br/portfolio/\" tabindex=\"-1\"><span>04</span>Portfólio</a>",
+        "<a href=\"/pt-br/contact/\" tabindex=\"-1\"><span>05</span>Contato</a>",
+        "<a href=\"/services/\">EN</a>"
+      ],
+      "lang": "pt-BR",
+      "missingAlt": 0,
+      "switch": "/services/"
+    }
+  },
+  {
+    "route": "/pt-br/portfolio/",
+    "data": {
+      "canonical": "https://rabbit-and-riddle.github.io/pt-br/portfolio/",
+      "emptyLinks": [
+        "<a href=\"/pt-br/\" tabindex=\"-1\"><span>01</span>Início</a>",
+        "<a href=\"/pt-br/about/\" tabindex=\"-1\"><span>02</span>Sobre</a>",
+        "<a href=\"/pt-br/services/\" tabindex=\"-1\"><span>03</span>Serviços</a>",
+        "<a href=\"/pt-br/portfolio/\" tabindex=\"-1\"><span>04</span>Portfólio</a>",
+        "<a href=\"/pt-br/contact/\" tabindex=\"-1\"><span>05</span>Contato</a>",
+        "<a href=\"/portfolio/\">EN</a>"
+      ],
+      "lang": "pt-BR",
+      "missingAlt": 0,
+      "switch": "/portfolio/"
+    }
+  },
+  {
+    "route": "/pt-br/contact/",
+    "data": {
+      "canonical": "https://rabbit-and-riddle.github.io/pt-br/contact/",
+      "emptyLinks": [
+        "<a href=\"/pt-br/\" tabindex=\"-1\"><span>01</span>Início</a>",
+        "<a href=\"/pt-br/about/\" tabindex=\"-1\"><span>02</span>Sobre</a>",
+        "<a href=\"/pt-br/services/\" tabindex=\"-1\"><span>03</span>Serviços</a>",
+        "<a href=\"/pt-br/portfolio/\" tabindex=\"-1\"><span>04</span>Portfólio</a>",
+        "<a href=\"/pt-br/contact/\" tabindex=\"-1\"><span>05</span>Contato</a>",
+        "<a href=\"/contact/\">EN</a>"
+      ],
+      "lang": "pt-BR",
+      "missingAlt": 0,
+      "switch": "/contact/"
+    }
+  },
+  {
+    "route": "/pt-br/portfolio/the-hollow-star/",
+    "data": {
+      "canonical": "https://rabbit-and-riddle.github.io/pt-br/portfolio/the-hollow-star/",
+      "emptyLinks": [
+        "<a href=\"/pt-br/\" tabindex=\"-1\"><span>01</span>Início</a>",
+        "<a href=\"/pt-br/about/\" tabindex=\"-1\"><span>02</span>Sobre</a>",
+        "<a href=\"/pt-br/services/\" tabindex=\"-1\"><span>03</span>Serviços</a>",
+        "<a href=\"/pt-br/portfolio/\" tabindex=\"-1\"><span>04</span>Portfólio</a>",
+        "<a href=\"/pt-br/contact/\" tabindex=\"-1\"><span>05</span>Contato</a>",
+        "<a href=\"/portfolio/the-hollow-star/\">EN</a>"
+      ],
+      "lang": "pt-BR",
+      "missingAlt": 0,
+      "switch": "/portfolio/the-hollow-star/"
+    }
+  },
+  {
+    "route": "/pt-br/portfolio/clockwork-menus/",
+    "data": {
+      "canonical": "https://rabbit-and-riddle.github.io/pt-br/portfolio/clockwork-menus/",
+      "emptyLinks": [
+        "<a href=\"/pt-br/\" tabindex=\"-1\"><span>01</span>Início</a>",
+        "<a href=\"/pt-br/about/\" tabindex=\"-1\"><span>02</span>Sobre</a>",
+        "<a href=\"/pt-br/services/\" tabindex=\"-1\"><span>03</span>Serviços</a>",
+        "<a href=\"/pt-br/portfolio/\" tabindex=\"-1\"><span>04</span>Portfólio</a>",
+        "<a href=\"/pt-br/contact/\" tabindex=\"-1\"><span>05</span>Contato</a>",
+        "<a href=\"/portfolio/clockwork-menus/\">EN</a>"
+      ],
+      "lang": "pt-BR",
+      "missingAlt": 0,
+      "switch": "/portfolio/clockwork-menus/"
+    }
+  },
+  {
+    "route": "/pt-br/portfolio/the-crooked-path/",
+    "data": {
+      "canonical": "https://rabbit-and-riddle.github.io/pt-br/portfolio/the-crooked-path/",
+      "emptyLinks": [
+        "<a href=\"/pt-br/\" tabindex=\"-1\"><span>01</span>Início</a>",
+        "<a href=\"/pt-br/about/\" tabindex=\"-1\"><span>02</span>Sobre</a>",
+        "<a href=\"/pt-br/services/\" tabindex=\"-1\"><span>03</span>Serviços</a>",
+        "<a href=\"/pt-br/portfolio/\" tabindex=\"-1\"><span>04</span>Portfólio</a>",
+        "<a href=\"/pt-br/contact/\" tabindex=\"-1\"><span>05</span>Contato</a>",
+        "<a href=\"/portfolio/the-crooked-path/\">EN</a>"
+      ],
+      "lang": "pt-BR",
+      "missingAlt": 0,
+      "switch": "/portfolio/the-crooked-path/"
+    }
+  }
+]

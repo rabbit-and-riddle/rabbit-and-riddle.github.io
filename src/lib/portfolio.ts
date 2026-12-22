@@ -1,4 +1,4 @@
-import type { Language } from "./i18n";
+import type { Language } from "./i18n-data";
 
 export type Localized = { en: string; pt: string };
 export type ProjectCategory = "narrative" | "ui" | "cultural" | "lqa" | "technical";

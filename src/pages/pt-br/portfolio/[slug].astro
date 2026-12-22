@@ -1,0 +1,6 @@
+---
+import CaseStudyPage from '@/components/pages/CaseStudyPage.astro';
+import { projects } from '@/lib/portfolio';
+export function getStaticPaths() { return projects.map(project => ({ params: { slug: project.slug }, props: { project } })); }
+---
+<CaseStudyPage lang="pt" project={Astro.props.project} />
