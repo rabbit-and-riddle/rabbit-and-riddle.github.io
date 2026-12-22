@@ -1,0 +1,276 @@
+---
+import { resolve } from 'node:path';
+import { statSync } from 'node:fs';
+import Site from '@/layouts/Site.astro';
+import { copy, type Language } from '@/lib/i18n-data';
+import { lastStationMetrics, glossaryTerms, reviewHistory } from '@/lib/last-station-data';
+import { LastStationWorkbench } from '@/components/LastStationWorkbench';
+import { ProjectCover } from '@/components/Ornaments';
+import { projectTitle, getProject, projects } from '@/lib/portfolio';
+
+const { lang = 'en' } = Astro.props as { lang?: Language };
+const text = copy[lang];
+const labels = text.lastStation;
+const project = getProject('the-last-station')!;
+const projectIndex = projects.findIndex((item) => item.slug === project.slug);
+const nextProject = projects[(projectIndex + 1) % projects.length];
+const name = projectTitle(project, lang);
+const current = lang === 'pt' ? '/pt-br/portfolio/the-last-station/' : '/portfolio/the-last-station/';
+const baseUrl = import.meta.env.BASE_URL;
+const fileDefinitions = [
+  { key: 'localization', file: 'localization-en-ptbr.csv', format: 'CSV', language: 'EN-GB ↔ PT-BR' },
+  { key: 'glossary', file: 'glossary.csv', format: 'CSV', language: 'EN-GB ↔ PT-BR' },
+  { key: 'guide', file: 'style-guide.md', format: 'Markdown', language: 'EN-GB → PT-BR' },
+] as const;
+const files = fileDefinitions.map((item) => ({
+  ...item,
+  size: statSync(resolve(process.cwd(), 'public', 'downloads', 'the-last-station', item.file)).size,
+  href: `${baseUrl}downloads/the-last-station/${item.file}`,
+  description: labels.downloads[`${item.key}Description`],
+  title: labels.downloads[item.key],
+}));
+const voiceProfiles = [
+  { key: 'Margaret', value: 'Margaret', note: labels.voiceMargaret, count: lastStationMetrics.byDialogueSpeaker['Margaret'] ?? 0 },
+  { key: 'Evelyn', value: 'Evelyn', note: labels.voiceEvelyn, count: lastStationMetrics.byDialogueSpeaker['Evelyn'] ?? 0 },
+  { key: 'Arthur', value: 'Arthur', note: labels.voiceArthur, count: lastStationMetrics.byDialogueSpeaker['Arthur'] ?? 0 },
+  { key: labels.speakerControl, value: 'Central', note: labels.voiceControl, count: lastStationMetrics.byDialogueSpeaker['Central'] ?? 0 },
+  { key: lang === 'pt' ? 'Passageiro' : 'Passenger', value: 'Passageiro', note: labels.voicePassengers, count: lastStationMetrics.byDialogueSpeaker['Passageiro'] ?? 0 },
+  { key: lang === 'pt' ? 'Mulher' : 'Woman', value: 'Mulher', note: labels.voiceNoRule, count: lastStationMetrics.byDialogueSpeaker['Mulher'] ?? 0 },
+];
+const formatBytes = (value: number) => new Intl.NumberFormat(lang === 'pt' ? 'pt-BR' : 'en-GB').format(value);
+const percentage = `${lastStationMetrics.expansionPercent > 0 ? '+' : ''}${new Intl.NumberFormat(lang === 'pt' ? 'pt-BR' : 'en-GB', { maximumFractionDigits: 1 }).format(lastStationMetrics.expansionPercent)}%`;
+const metaTitle = `${name} — Rabbit & Riddle`;
+const nextProjectHref = lang === 'pt' ? `/pt-br/portfolio/${nextProject.slug}/` : `/portfolio/${nextProject.slug}/`;
+---
+<Site title={metaTitle} description={project.summary[lang]} current={current} lang={lang}>
+  <section class="page-hero page-hero-portfolio last-station-hero">
+    <div class="page-hero-number" aria-hidden="true">23<span>:</span>47</div>
+    <div class="page-hero-content">
+      <p class="eyebrow hero-enter">{labels.eyebrow}</p>
+      <h1 class="hero-enter delay-1">{name}</h1>
+      <p class="page-hero-lead hero-enter delay-2">{project.summary[lang]}</p>
+      <p class="last-station-demo-stamp">{text.common.demonstration} · EN-GB → PT-BR</p>
+    </div>
+    <div class="project-hero-cover last-station-cover"><ProjectCover variant="narrative" title={`${name} — ${project.kind[lang]}`} /></div>
+  </section>
+
+  <section class="paper-section last-station-facts" aria-label={labels.overview}>
+    <div><span>{labels.settingLabel}</span><strong>{labels.setting}</strong></div>
+    <div><span>{text.portfolio.category}</span><strong>{project.kind[lang]} · {lang === 'pt' ? 'Adaptação Cultural' : 'Cultural Adaptation'}</strong></div>
+    <div><span>{labels.source}</span><strong>EN-GB</strong></div>
+    <div><span>{labels.target}</span><strong>PT-BR</strong></div>
+  </section>
+
+  <section class="paper-section last-station-section" id="project-overview">
+    <div class="last-station-section-heading"><p class="eyebrow">01 · {labels.overview}</p><h2>{labels.overview}</h2></div>
+    <div class="last-station-overview-copy"><p>{project.context[lang]}</p><p>{lang === 'pt' ? 'O jogo e a localização são uma demonstração autoral. Não se afirma uma entrega comercial nem um jogo publicado.' : 'The game and localization are an author-led demonstration. No commercial delivery or published game is claimed.'}</p></div>
+    <div class="last-station-metric-grid">
+      <article><strong>{lastStationMetrics.totalEntries}</strong><span>{labels.entriesLabel}</span></article>
+      <article><strong>{lastStationMetrics.dialogueEntries}</strong><span>{labels.dialogue}</span></article>
+      <article><strong>{lastStationMetrics.explorationEntries}</strong><span>{labels.exploration}</span></article>
+      <article><strong>{lastStationMetrics.glossaryTerms}</strong><span>{labels.termsLabel} · {labels.statusProvisional}</span></article>
+    </div>
+  </section>
+
+  <section class="paper-section last-station-section last-station-challenges" id="localization-challenges">
+    <div class="last-station-section-heading"><p class="eyebrow">02 · {labels.challenges}</p><h2>{labels.challenges}</h2></div>
+    <div class="last-station-copy-column"><p>{labels.challengesBody}</p><ul>
+      <li>{lang === 'pt' ? `${lastStationMetrics.dialogueEntries} falas e ${lastStationMetrics.explorationEntries} descrições de exploração compõem o capítulo demonstrativo.` : `${lastStationMetrics.dialogueEntries} dialogue entries and ${lastStationMetrics.explorationEntries} exploration descriptions make up the demonstration chapter.`}</li>
+      <li>{lang === 'pt' ? `O texto de origem soma ${formatBytes(lastStationMetrics.sourceCharacters)} caracteres; o texto em PT-BR soma ${formatBytes(lastStationMetrics.targetCharacters)}. A diferença agregada observada é ${percentage}.` : `Source text totals ${formatBytes(lastStationMetrics.sourceCharacters)} characters; PT-BR text totals ${formatBytes(lastStationMetrics.targetCharacters)}. The observed aggregate difference is ${percentage}.`}</li>
+      <li>{lang === 'pt' ? `Por string, ${lastStationMetrics.expansion} traduções são mais longas, ${lastStationMetrics.reduction} mais curtas e ${lastStationMetrics.equal} têm a mesma contagem de caracteres.` : `Per string, ${lastStationMetrics.expansion} translations are longer, ${lastStationMetrics.reduction} are shorter and ${lastStationMetrics.equal} have the same character count.`}</li>
+      <li>{lang === 'pt' ? 'O guia não fornece limites de interface. Por isso o comparador mostra contagens e diferenças observadas, sem limites inventados.' : 'The guide supplies no UI character limits. The comparison therefore shows observed counts and differences without invented limits.'}</li>
+    </ul></div>
+  </section>
+
+  <section class="paper-section last-station-section last-station-voices" id="character-voices">
+    <div class="last-station-section-heading"><p class="eyebrow">03 · {labels.voices}</p><h2>{labels.voices}</h2></div>
+    <p class="last-station-section-intro">{lang === 'pt' ? 'As vozes seguem o tom cotidiano e sóbrio proposto para a história. As contagens abaixo refletem as falas atribuídas a cada personagem.' : 'The voices follow the story’s proposed grounded, everyday tone. Counts below reflect dialogue assigned to each character.'}</p>
+    <div class="last-station-voice-grid">{voiceProfiles.map((profile) => <article><div><h3>{profile.key}</h3><span>{profile.count} {labels.entriesLabel}</span></div><p>{profile.note}</p></article>)}</div>
+  </section>
+
+  <section class="dark-section last-station-section last-station-samples" id="interactive-samples">
+    <div class="last-station-section-heading"><p class="eyebrow">04 · {labels.samples}</p><h2>{labels.samples}</h2><p>{labels.samplesBody}</p></div>
+    <LastStationWorkbench client:load lang={lang} labels={labels} glossary={glossaryTerms} />
+  </section>
+
+  <section class="paper-section last-station-section last-station-revision" id="revision-process">
+    <div class="last-station-section-heading"><p class="eyebrow">05 · {labels.revision}</p><h2>{labels.revision}</h2></div>
+    <div class="last-station-copy-column"><p>{labels.revisionBody}</p><div class="last-station-metric-grid compact">
+      <article><strong>{lastStationMetrics.entriesWithNotes}</strong><span>{labels.notesLabel}</span></article>
+      <article><strong>{lastStationMetrics.byStatus['draft_review'] ?? 0}</strong><span>{labels.statusDraft}</span></article>
+      <article><strong>{percentage}</strong><span>{labels.totalTranslation}</span></article>
+    </div><p class="last-station-revision-notice">{labels.revisionNotice}</p>
+    <div class="last-station-revision-list">{reviewHistory.examples.map((example) => <article>
+      <div><h3>{labels.firstTranslation}</h3><p lang="pt-BR">{example.first_pt_BR}</p></div>
+      <div><h3>{labels.revisedTranslation}</h3><p lang="pt-BR">{example.revised_pt_BR}</p></div>
+      <div><h3>{labels.rationale}</h3><p lang={lang === 'pt' ? 'pt-BR' : 'en-GB'}>{lang === 'pt' ? example.rationale_pt_BR : example.rationale_en_GB}</p></div>
+    </article>)}</div>
+    <p><a href={reviewHistory.source_url} target="_blank" rel="noreferrer">{lang === 'pt' ? 'Registro da revisão no Notion' : 'Review record in Notion'} ↗</a></p></div>
+  </section>
+
+  <section class="paper-section last-station-section last-station-culture" id="cultural-adaptation">
+    <div class="last-station-section-heading"><p class="eyebrow">06 · {labels.cultural}</p><h2>{labels.cultural}</h2></div>
+    <div class="last-station-copy-column"><p>{labels.culturalBody}</p>
+      <div class="last-station-format-list">{labels.culturalRows.map((row) => <div><span>{row.context}</span><strong lang="en-GB">{row.source}</strong><span aria-hidden="true">→</span><strong lang="pt-BR">{row.target}</strong></div>)}</div>
+      <p>{lang === 'pt' ? 'O guia orienta a não usar sotaques regionais brasileiros como substitutos de sotaques britânicos e a preservar a intensidade dos palavrões.' : 'The guide says not to use Brazilian regional accents as substitutes for British accents and to preserve profanity intensity.'}</p>
+    </div>
+  </section>
+
+  <section class="paper-section last-station-section last-station-terminology" id="terminology-management">
+    <div class="last-station-section-heading"><p class="eyebrow">07 · {labels.terminology}</p><h2>{labels.terminology}</h2></div>
+    <div class="last-station-copy-column"><p>{labels.terminologyBody}</p><p>{lang === 'pt' ? `Os ${lastStationMetrics.glossaryTerms} termos têm status provisório. A validação ferroviária especializada ainda está pendente.` : `All ${lastStationMetrics.glossaryTerms} terms have provisional status. Specialist railway validation is still pending.`}</p></div>
+  </section>
+
+  <section class="paper-section last-station-section last-station-deliverables" id="project-deliverables">
+    <div class="last-station-section-heading"><p class="eyebrow">08 · {labels.deliverables}</p><h2>{labels.deliverables}</h2><p>{labels.deliverablesBody}</p></div>
+    <div class="last-station-download-grid">{files.map((file) => <article><p class="eyebrow">{file.format} · {file.language}</p><h3>{file.title}</h3><p>{file.description}</p><p class="last-station-file-size">{labels.fileSize}: {formatBytes(file.size)} {labels.bytes}</p><a href={file.href} download>{labels.downloads.download} ↗</a></article>)}</div>
+  </section>
+
+  <section class="dark-section last-station-section last-station-status" id="project-status">
+    <div class="last-station-section-heading"><p class="eyebrow">09 · {labels.projectStatus}</p><h2>{labels.projectStatus}</h2></div>
+    <div class="last-station-copy-column"><p>{labels.statusBody}</p><ul>
+      <li>{lang === 'pt' ? 'Demonstração autoral; não encomendada por cliente comercial.' : 'Author-led demonstration; not commissioned by a commercial client.'}</li>
+      <li>{lang === 'pt' ? `${lastStationMetrics.totalEntries} entradas estão em draft_review; os ${lastStationMetrics.glossaryTerms} termos estão provisional.` : `All ${lastStationMetrics.totalEntries} strings are draft_review; all ${lastStationMetrics.glossaryTerms} terms are provisional.`}</li>
+      <li>{lang === 'pt' ? 'A validação histórica ferroviária por especialistas permanece pendente.' : 'Specialist historical railway validation remains pending.'}</li>
+      <li>{lang === 'pt' ? 'A revisão humana independente permanece pendente.' : 'Independent human review remains pending.'}</li>
+      <li>{lang === 'pt' ? 'Não houve teste dentro de um jogo real. A prévia acima é uma simulação de interface do site.' : 'No testing took place inside a real game. The preview above is a website interface simulation.'}</li>
+    </ul></div>
+  </section>
+  <a class="next-project last-station-next" href={nextProjectHref}><span>{text.common.viewProject}</span><strong>{projectTitle(nextProject, lang)}</strong><span aria-hidden="true">→</span></a>
+</Site>
+
+<style is:global>
+  .last-station-hero { overflow: hidden; }
+  .last-station-hero .page-hero-number { font-family: var(--font-mono); font-size: clamp(4rem, 10vw, 9rem); letter-spacing: -.12em; }
+  .last-station-hero .page-hero-number span { color: var(--gold); }
+  .last-station-demo-stamp { display: inline-block; margin-top: 1.25rem; padding: .55rem .8rem; border: 1px solid var(--gold); color: var(--gold-light); font: .64rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .last-station-cover { max-width: 390px; }
+  .last-station-facts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1px; padding-top: 2.5rem; padding-bottom: 2.5rem; background: var(--border); }
+  .last-station-facts > div { display: grid; gap: .5rem; min-height: 6rem; padding: 1.1rem; background: var(--ink); }
+  .last-station-facts span, .last-station-voice-grid span, .last-station-download-grid .eyebrow { color: var(--gold); font: .62rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+  .last-station-section { display: grid; grid-template-columns: minmax(210px,.75fr) minmax(0,1.35fr); gap: clamp(2rem,7vw,7rem); }
+  .last-station-section-heading h2 { margin: .7rem 0 1.2rem; font-size: clamp(2.4rem,4vw,4rem); }
+  .last-station-section-heading > p:last-child:not(.eyebrow) { max-width: 38rem; }
+  .last-station-overview-copy, .last-station-copy-column { max-width: 54rem; }
+  .last-station-copy-column > p, .last-station-overview-copy > p { max-width: 52rem; color: var(--ivory-dim); }
+  .last-station-copy-column li { margin: .65rem 0; color: var(--ivory-dim); }
+  .last-station-metric-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1px; margin-top: 1.5rem; background: var(--border); }
+  .last-station-metric-grid article { display: grid; gap: .5rem; min-height: 8rem; align-content: center; padding: 1.25rem; background: var(--paper); }
+  .last-station-metric-grid strong { color: var(--gold); font: 1.5rem var(--font-mono); }
+  .last-station-metric-grid span { font-size: .82rem; }
+  .last-station-metric-grid.compact { grid-template-columns: repeat(3,minmax(0,1fr)); margin: 1.5rem 0; }
+  .last-station-metric-grid.compact article { min-height: 6rem; }
+  .last-station-voice-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+  .last-station-voice-grid article, .last-station-download-grid article { padding: 1.25rem; border: 1px solid var(--border); background: var(--paper-raised); }
+  .last-station-voice-grid article > div { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+  .last-station-voice-grid h3, .last-station-download-grid h3 { margin: 0; font-size: 1.35rem; }
+  .last-station-voice-grid p { margin-bottom: 0; color: var(--ivory-dim); }
+  .last-station-format-list { margin: 1.5rem 0; border-top: 1px solid var(--border); }
+  .last-station-format-list > div { display: grid; grid-template-columns: 1fr 1.25fr auto 1.25fr; gap: .8rem; align-items: baseline; padding: .8rem .2rem; border-bottom: 1px solid var(--border); }
+  .last-station-format-list > div > span:first-child { color: var(--sage); font: .65rem var(--font-mono); text-transform: uppercase; }
+  .last-station-format-list strong { font: 500 .93rem var(--font-display); }
+  .last-station-download-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; }
+  .last-station-download-grid article > p:not(.eyebrow) { color: var(--ivory-dim); }
+  .last-station-download-grid .last-station-file-size { font: .7rem var(--font-mono); }
+  .last-station-download-grid a { display: inline-flex; margin-top: .8rem; color: var(--gold-light); text-decoration: underline; text-underline-offset: .2em; }
+  .last-station-section.dark-section { color: var(--ivory-bright); }
+  .last-station-section.dark-section .last-station-section-heading > p:last-child:not(.eyebrow), .last-station-section.dark-section .last-station-copy-column > p, .last-station-section.dark-section li { color: var(--ivory-dim); }
+  .last-station-section.dark-section .last-station-section-heading h2 { color: var(--ivory-bright); }
+  .last-station-workbench { grid-column: 1 / -1; min-width: 0; }
+  .last-station-controls { display: grid; grid-template-columns: minmax(220px,1.4fr) repeat(3,minmax(140px,.7fr)); gap: .8rem; }
+  .last-station-controls label, .last-station-glossary-heading label { display: grid; gap: .4rem; color: var(--gold-light); font: .63rem var(--font-mono); letter-spacing: .04em; }
+  .last-station-controls input, .last-station-controls select, .last-station-glossary-heading input { width: 100%; min-height: 2.8rem; border: 1px solid var(--border); border-radius: 0; padding: .7rem .8rem; background: var(--ink); color: var(--ivory-bright); font: .85rem var(--font-body); }
+  .last-station-result-count { margin: 1.2rem 0 .55rem; color: var(--sage); font: .68rem var(--font-mono); }
+  .last-station-entry-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+  .last-station-entry { display: grid; grid-template-columns: 2.6rem minmax(0,1fr); gap: .75rem; align-items: start; min-width: 0; border: 0; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: .85rem; background: var(--ink); color: var(--ivory-dim); text-align: left; }
+  .last-station-entry:hover, .last-station-entry.active { background: var(--wonderland-raised); color: var(--ivory-bright); }
+  .last-station-entry-index { color: var(--gold); font: .7rem var(--font-mono); }
+  .last-station-entry-heading { display: grid; gap: .2rem; min-width: 0; }
+  .last-station-entry-heading strong { overflow-wrap: anywhere; color: var(--ivory-bright); font: .68rem var(--font-mono); }
+  .last-station-entry-heading small { color: var(--ivory-dim); font-size: .72rem; }
+  .last-station-entry-scene { grid-column: 2; color: var(--ivory-dim); font-size: .78rem; }
+  .last-station-pagination { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .85rem 0 1.8rem; color: var(--sage); font: .68rem var(--font-mono); }
+  .last-station-pagination button, .last-station-view-controls button, .station-interface-footer button { border: 1px solid var(--border); padding: .55rem .75rem; background: var(--ink); color: var(--ivory-dim); font: .69rem var(--font-mono); }
+  .last-station-pagination button:disabled { opacity: .45; cursor: not-allowed; }
+  .last-station-active { padding: clamp(1rem,3vw,2rem); border: 1px solid var(--border); background: var(--ink); }
+  .last-station-active-head { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
+  .last-station-active-head .eyebrow { color: var(--gold); font: .63rem var(--font-mono); }
+  .last-station-active-head h3 { margin: .35rem 0; overflow-wrap: anywhere; color: var(--ivory-bright); font: 1.35rem var(--font-mono); }
+  .last-station-badges { display: flex; flex-wrap: wrap; justify-content: end; gap: .4rem; }
+  .last-station-badges span { border: 1px solid var(--border); padding: .35rem .5rem; color: var(--sage); font: .58rem var(--font-mono); text-transform: uppercase; }
+  .last-station-context { display: grid; gap: .75rem; margin: 1.3rem 0; padding: .85rem 1rem; border-left: 2px solid var(--gold); background: var(--wonderland); color: var(--ivory-dim); font-size: .82rem; }
+  .last-station-context > p { display: grid; gap: .2rem; margin: 0; }
+  .last-station-context strong { color: var(--gold-light); font: .6rem var(--font-mono); text-transform: uppercase; }
+  .last-station-view-controls { display: flex; justify-content: space-between; gap: .75rem; padding-bottom: .8rem; }
+  .last-station-view-controls > div { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .last-station-view-controls button.active, .station-interface-footer button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold-light); background: var(--wonderland-raised); }
+  .last-station-comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; }
+  .last-station-comparison.single { grid-template-columns: minmax(0,1fr); }
+  .last-station-language-panel { min-width: 0; padding: 1rem; border: 1px solid var(--border); background: #16191e; }
+  .last-station-language-panel.translated { border-color: #8a7047; background: #1a1a1b; }
+  .last-station-language-panel h4, .last-station-localization-note h4 { margin: 0; color: var(--gold-light); font: .66rem var(--font-mono); text-transform: uppercase; }
+  .last-station-language-panel blockquote { margin: .8rem 0; color: var(--ivory-bright); font: 1.6rem/1.25 var(--font-display); overflow-wrap: anywhere; }
+  .last-station-language-panel code { padding: 0 .15em; color: var(--gold-light); font: .8em var(--font-mono); }
+  .last-station-language-panel > p { margin: 0; color: var(--sage); font: .65rem var(--font-mono); }
+  .last-station-difference { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; color: var(--sage); font: .68rem var(--font-mono); }
+  .last-station-difference .is-expanded { color: #e9bb7b; }
+  .last-station-difference .is-reduced { color: #a8c3a0; }
+  .last-station-difference .is-equal { color: var(--ivory-dim); }
+  .last-station-localization-note { margin-top: 1.4rem; padding: 1rem; border: 1px solid var(--border); }
+  .last-station-localization-note p, .last-station-no-note { margin: .55rem 0 0; color: var(--ivory-dim); font-size: .82rem; }
+  .last-station-revision-notice { color: var(--ivory-dim); }
+  .last-station-revision-list { display: grid; gap: .65rem; margin: 1rem 0; }
+  .last-station-revision-list article { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 1rem; padding: 1rem; border: 1px solid var(--border); background: var(--paper-raised); }
+  .last-station-revision-list h3 { margin: 0 0 .45rem; color: var(--gold-light); font: .62rem var(--font-mono); text-transform: uppercase; }
+  .last-station-revision-list p { margin: 0; color: var(--ivory-dim); font-size: .85rem; }
+  .station-interface { margin-top: 1.4rem; border: 1px solid var(--gold); background: #101316; }
+  .station-interface-heading, .station-interface-footer { display: flex; justify-content: space-between; gap: .75rem; align-items: center; padding: .75rem 1rem; color: var(--gold-light); font: .6rem var(--font-mono); letter-spacing: .04em; }
+  .station-platform-art { position: relative; min-height: 210px; overflow: hidden; background: linear-gradient(#20272b,#25302e 65%,#171a1a 65%); }
+  .station-platform-art > svg { position: absolute; inset: auto 0 0; width: 100%; height: 78%; fill: none; stroke: #91856b; stroke-width: 1.5; opacity: .62; }
+  .station-board { position: absolute; top: 1rem; left: 1rem; display: grid; gap: .25rem; min-width: 125px; padding: .7rem; border: 1px solid #756b53; background: #181b1b; color: #ded2af; font-family: var(--font-mono); }
+  .station-board span, .station-board small { font-size: .5rem; letter-spacing: .08em; }
+  .station-board strong { font-size: 1.25rem; font-weight: 400; }
+  .station-dialogue { position: absolute; right: clamp(.75rem,4vw,3rem); bottom: 1rem; left: clamp(.75rem,4vw,3rem); padding: .8rem 1rem; border: 1px solid #947849; background: rgb(16 18 23 / .94); }
+  .station-dialogue > span { color: var(--gold); font: .58rem var(--font-mono); letter-spacing: .08em; }
+  .station-dialogue p { margin: .35rem 0 0; color: var(--ivory-bright); font: 1rem/1.4 var(--font-display); }
+  .station-interface-footer { align-items: start; color: var(--ivory-dim); }
+  .station-interface-footer p { max-width: 34rem; margin: 0; }
+  .station-interface-footer > div { display: flex; gap: .4rem; }
+  .last-station-glossary { margin-top: 2rem; padding: clamp(1rem,3vw,2rem); border: 1px solid var(--border); background: #121519; }
+  .last-station-glossary-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: end; margin-bottom: .8rem; }
+  .last-station-glossary-heading h3 { margin: 0; color: var(--ivory-bright); font-size: 1.6rem; }
+  .last-station-glossary-heading p { color: var(--ivory-dim); font-size: .78rem; }
+  .last-station-glossary-heading label { width: min(100%,22rem); }
+  .last-station-glossary-list { border-top: 1px solid var(--border); }
+  .last-station-glossary-row { display: grid; grid-template-columns: 1fr 1fr minmax(6rem,.35fr); gap: .8rem; align-items: start; padding: .6rem .45rem; border-bottom: 1px solid var(--border); color: var(--ivory-dim); font-size: .8rem; }
+  .last-station-glossary-row:nth-child(odd):not(.glossary-head) { background: rgb(255 255 255 / .025); }
+  .last-station-glossary-row > span:last-child { color: var(--gold); font: .58rem var(--font-mono); text-transform: uppercase; }
+  .last-station-glossary-row.glossary-head { color: var(--gold-light); font: .6rem var(--font-mono); text-transform: uppercase; }
+  .last-station-empty { padding: 1rem; color: var(--ivory-dim); }
+  .last-station-workbench :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+  @media (max-width: 800px) {
+    .last-station-facts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .last-station-section { grid-template-columns: minmax(0,1fr); gap: 1.2rem; }
+    .last-station-metric-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .last-station-download-grid { grid-template-columns: minmax(0,1fr); }
+    .last-station-controls { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+    .last-station-controls .last-station-search { grid-column: 1 / -1; }
+    .last-station-revision-list article { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+    .last-station-revision-list article > div:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .last-station-voice-grid { grid-template-columns: minmax(0,1fr); }
+    .last-station-entry-list { grid-template-columns: minmax(0,1fr); }
+    .last-station-active-head { display: grid; }
+    .last-station-revision-list article { grid-template-columns: minmax(0,1fr); }
+    .last-station-revision-list article > div:last-child { grid-column: auto; }
+    .last-station-badges { justify-content: start; }
+    .last-station-comparison { grid-template-columns: minmax(0,1fr); }
+    .last-station-format-list > div { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: .5rem; }
+    .last-station-format-list > div > span:first-child { grid-column: 1 / -1; }
+    .station-interface-footer, .last-station-glossary-heading { display: grid; }
+    .last-station-glossary-heading label { width: 100%; }
+    .last-station-glossary-row { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+    .last-station-glossary-row > span:last-child { grid-column: 1 / -1; }
+  }
+</style>
